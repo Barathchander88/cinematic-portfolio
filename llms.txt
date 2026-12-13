@@ -1,6 +1,6 @@
 # Barath Chander E
 
-> Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Barath works as an AI & ML Developer at Hodos360. Originally from Tiruppur, Tamil Nadu, India, he is based in Bengaluru, Karnataka, India, and holds a B.E. Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai.
+> Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Barath works as an Artificial Intelligence and Machine Learning Developer at Hodos360. Originally from Tiruppur, Tamil Nadu, India, he is based in Bengaluru, Karnataka, India, and holds a BE in Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai. He has completed 10 Anthropic certifications covering the Claude API, Model Context Protocol, agent skills, subagents and AI fluency.
 
 Portfolio: https://barathchander.vercel.app/
 Contact: barathchander88@gmail.com
@@ -11,9 +11,22 @@ Location: Bengaluru, Karnataka, India (from Tiruppur, Tamil Nadu, India)
 
 ## Experience and education
 
-- AI & ML Developer (full-time), Hodos360: Oct 2025 – present, Bengaluru, on-site
-- Project Associate (internship), Zenanvibe: Jan 2025 – Sep 2025, remote
-- B.E. Computer Science and Design, Erode Sengunthar Engineering College, Perundurai, Tamil Nadu: 2025
+- Artificial Intelligence and Machine Learning Developer (full-time), Hodos360 — Oct 2025 – present, Bengaluru, Karnataka, on-site. Skills: MERN Stack, Python, Artificial Intelligence (AI), Machine Learning, Vibe coding, GHL.
+- Project Associate (internship), Zenanvibe — Jan 2025 – Sep 2025, Tirunelveli, Tamil Nadu, remote. Skills: MERN Stack, Python, Frontend development.
+- Bachelor of Engineering (BE), Computer Science and Design, Erode Sengunthar Engineering College, Perundurai, Tamil Nadu: Jan 2021 – May 2025, grade A
+
+## Certifications (Anthropic, Jul 2026)
+
+- [Claude Platform 101](https://verify.skilljar.com/c/fg3rab5zdwdh)
+- [Teaching the AI Fluency Framework](https://verify.skilljar.com/c/tb9c976y48jy)
+- [Model Context Protocol: Advanced Topics](https://verify.skilljar.com/c/mvdsvrbzmztx)
+- [Introduction to Subagents](https://verify.skilljar.com/c/rakvr7g6d2jh)
+- [Introduction to Model Context Protocol](https://verify.skilljar.com/c/wycg6wfg9yar)
+- [Introduction to Agent Skills](https://verify.skilljar.com/c/d6nc9gveuwgb)
+- [Claude with Google Cloud's Vertex AI](https://verify.skilljar.com/c/5uzjdkjqfgah)
+- [Claude in Amazon Bedrock](https://verify.skilljar.com/c/yt38fffmwatu)
+- [Building with the Claude API](https://verify.skilljar.com/c/iofafg5f4soy)
+- [AI Fluency for Students](https://verify.skilljar.com/c/rrz5co3h2kfk)
 
 ## Tools and skills
 

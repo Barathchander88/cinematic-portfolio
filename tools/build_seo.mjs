@@ -44,18 +44,41 @@ const PERSON = {
   email: 'barathchander88@gmail.com',
   hometown: { city: 'Tiruppur', region: 'Tamil Nadu', country: 'IN', countryName: 'India' },
   based: { city: 'Bengaluru', region: 'Karnataka', country: 'IN', countryName: 'India' },
+  // Work, education and certifications below are copied from LinkedIn
+  // (linkedin.com/in/barathchander882003), checked 2026-12-13.
   education: {
     school: 'Erode Sengunthar Engineering College',
     place: { city: 'Perundurai', region: 'Tamil Nadu', country: 'IN' },
-    degree: 'B.E. Computer Science and Design',
+    degree: 'Bachelor of Engineering (BE), Computer Science and Design',
+    start: '2021-01', end: '2025-05', label: 'Jan 2021 – May 2025', grade: 'A',
     year: '2025',
   },
-  current: { org: 'Hodos360', role: 'AI & ML Developer', type: 'Full-time',
-    start: '2025-10', label: 'Oct 2025 – present', where: 'Bengaluru, on-site' },
+  current: { org: 'Hodos360', role: 'Artificial Intelligence and Machine Learning Developer',
+    type: 'Full-time', start: '2025-10', label: 'Oct 2025 – present',
+    where: 'Bengaluru, Karnataka, on-site',
+    skills: ['MERN Stack', 'Python', 'Artificial Intelligence (AI)', 'Machine Learning', 'Vibe coding', 'GHL'] },
   experience: [
     { org: 'Zenanvibe', role: 'Project Associate', type: 'Internship',
-      start: '2025-01', end: '2025-09', label: 'Jan 2025 – Sep 2025', where: 'remote' },
+      start: '2025-01', end: '2025-09', label: 'Jan 2025 – Sep 2025',
+      where: 'Tirunelveli, Tamil Nadu, remote',
+      skills: ['MERN Stack', 'Python', 'Frontend development'] },
   ],
+  // LinkedIn "Licenses & certifications": all issued by Anthropic, Jul 2026
+  certifications: {
+    issuer: 'Anthropic', date: '2026-07', label: 'Jul 2026',
+    items: [
+      ['Claude Platform 101', 'fg3rab5zdwdh'],
+      ['Teaching the AI Fluency Framework', 'tb9c976y48jy'],
+      ['Model Context Protocol: Advanced Topics', 'mvdsvrbzmztx'],
+      ['Introduction to Subagents', 'rakvr7g6d2jh'],
+      ['Introduction to Model Context Protocol', 'wycg6wfg9yar'],
+      ['Introduction to Agent Skills', 'd6nc9gveuwgb'],
+      ["Claude with Google Cloud's Vertex AI", '5uzjdkjqfgah'],
+      ['Claude in Amazon Bedrock', 'yt38fffmwatu'],
+      ['Building with the Claude API', 'iofafg5f4soy'],
+      ['AI Fluency for Students', 'rrz5co3h2kfk'],
+    ].map(([name, id]) => ({ name, url: `https://verify.skilljar.com/c/${id}` })),
+  },
   sameAs: [
     'https://github.com/Barathchander88',
     'https://www.linkedin.com/in/barathchander882003',
@@ -88,10 +111,14 @@ const place = (l) => ({
 const where = (l) => `${l.city}, ${l.region}${l.countryName ? `, ${l.countryName}` : ''}`;
 const ed = PERSON.education;
 const cur = PERSON.current;
+const certs = PERSON.certifications;
+const job = (x) => `${x.role} (${x.type.toLowerCase()}), ${x.org} — ${x.label}, ${x.where}. Skills: ${x.skills.join(', ')}.`;
 const bio = `${PERSON.name} is an ${PERSON.summary} ${PERSON.name.split(' ')[0]} works as an `
   + `${cur.role} at ${cur.org}. Originally from ${where(PERSON.hometown)}, `
-  + `he is based in ${where(PERSON.based)}, and holds a ${ed.degree} `
-  + `(${ed.year}) from ${ed.school}, ${ed.place.city}.`;
+  + `he is based in ${where(PERSON.based)}, and holds a BE in Computer Science and Design `
+  + `(${ed.year}) from ${ed.school}, ${ed.place.city}. He has completed ${certs.items.length} `
+  + `${certs.issuer} certifications covering the Claude API, Model Context Protocol, agent skills, `
+  + `subagents and AI fluency.`;
 
 // ---------------------------------------------------------------- JSON-LD --
 const personId = `${SITE}#person`;
@@ -156,14 +183,24 @@ const graph = [
         alumniOf: { '@type': 'Organization', name: x.org },
       })),
     ],
-    hasCredential: {
-      '@type': 'EducationalOccupationalCredential',
-      name: ed.degree,
-      credentialCategory: 'degree',
-      educationalLevel: 'Bachelor of Engineering',
-      dateCreated: ed.year,
-      recognizedBy: { '@type': 'EducationalOrganization', name: ed.school },
-    },
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        name: ed.degree,
+        credentialCategory: 'degree',
+        educationalLevel: 'Bachelor of Engineering',
+        dateCreated: ed.end,
+        recognizedBy: { '@type': 'EducationalOrganization', name: ed.school },
+      },
+      ...certs.items.map((c) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: c.name,
+        credentialCategory: 'certificate',
+        url: c.url,
+        dateCreated: certs.date,
+        recognizedBy: { '@type': 'Organization', name: certs.issuer },
+      })),
+    ],
     knowsAbout: [
       'Artificial intelligence', 'Large language models', 'AI agents',
       'Workflow automation', 'Full-stack web development', ...TOOLS,
@@ -222,9 +259,13 @@ ${projectHtml}
 
     <h3>Experience and education</h3>
       <ul>
-        <li>${esc(cur.role)} (${esc(cur.type.toLowerCase())}), ${esc(cur.org)} — ${esc(cur.label)}, ${esc(cur.where)}.</li>
-${PERSON.experience.map((x) => `        <li>${esc(x.role)} (${esc(x.type.toLowerCase())}), ${esc(x.org)} — ${esc(x.label)}, ${esc(x.where)}.</li>`).join('\n')}
-        <li>${esc(ed.degree)}, ${esc(ed.school)}, ${esc(ed.place.city)}, ${esc(ed.place.region)} — ${esc(ed.year)}.</li>
+${[cur, ...PERSON.experience].map((x) => `        <li>${esc(job(x))}</li>`).join('\n')}
+        <li>${esc(ed.degree)}, ${esc(ed.school)}, ${esc(ed.place.city)}, ${esc(ed.place.region)} — ${esc(ed.label)}, grade ${esc(ed.grade)}.</li>
+      </ul>
+
+    <h3>Certifications</h3>
+      <ul>
+${certs.items.map((c) => `        <li><a tabindex="-1" href="${esc(c.url)}">${esc(c.name)}</a> — ${esc(certs.issuer)}, ${esc(certs.label)}.</li>`).join('\n')}
       </ul>
 
     <h3>Journey</h3>
@@ -284,9 +325,12 @@ Location: ${where(PERSON.based)} (from ${where(PERSON.hometown)})
 
 ## Experience and education
 
-- ${cur.role} (${cur.type.toLowerCase()}), ${cur.org}: ${cur.label}, ${cur.where}
-${PERSON.experience.map((x) => `- ${x.role} (${x.type.toLowerCase()}), ${x.org}: ${x.label}, ${x.where}`).join('\n')}
-- ${ed.degree}, ${ed.school}, ${ed.place.city}, ${ed.place.region}: ${ed.year}
+${[cur, ...PERSON.experience].map((x) => `- ${job(x)}`).join('\n')}
+- ${ed.degree}, ${ed.school}, ${ed.place.city}, ${ed.place.region}: ${ed.label}, grade ${ed.grade}
+
+## Certifications (${certs.issuer}, ${certs.label})
+
+${certs.items.map((c) => `- [${c.name}](${c.url})`).join('\n')}
 
 ## Tools and skills
 
