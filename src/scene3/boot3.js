@@ -110,7 +110,11 @@ export async function initChrono() {
       const n = L.nodes[i];
       labels[i].style.left = `${n[0]}px`;
       labels[i].style.top = `${n[1]}px`;
-      labels[i].style.fontSize = `${Math.max(19, c.w * 0.30)}px`;
+      // on a phone the numerals share the width with the card beside them:
+      // sized to fit the strip left of it rather than spilling off-screen
+      labels[i].style.fontSize = portrait
+        ? `${Math.max(19, Math.min(c.w * 0.17, window.innerWidth * 0.105))}px`
+        : `${Math.max(19, c.w * 0.30)}px`;
     }
     section.classList.toggle('is-portrait', portrait);
   }

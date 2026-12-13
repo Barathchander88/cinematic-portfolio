@@ -69,6 +69,10 @@ void main(){
   float g = texture(uGrain, p * 3.6 + vec2(uTime * 0.09, 0.0)).r;
   col += (g - 0.5) * 0.016 * uGlow;
 
+  // beyond the frame (phones fit the width, not the height): fade to black
+  float beyond = max(max(-p.y, p.y - 1.0), max(-p.x, p.x - 1.0));
+  col *= 1.0 - smoothstep(0.02, 0.09, beyond);
+
   frag = vec4(col, 1.0);
 }`;
 

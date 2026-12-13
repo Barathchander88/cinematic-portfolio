@@ -170,3 +170,17 @@
 @media (prefers-reduced-motion: reduce) {
   .universe__corner { transition: none; }
 }
+
+/* Phones and portrait tablets: covering a 16:9 film leaves only the figure,
+   both walls of tool tiles fall outside. The frame drifts slowly from one
+   wall to the other and back, so every tool passes through view. */
+@media (max-aspect-ratio: 4/5) {
+  .universe.is-on #uniFilm { animation: uni-pan 22s ease-in-out 1.2s infinite alternate; }
+}
+@keyframes uni-pan {
+  from { object-position: 6% 42%; }
+  to   { object-position: 94% 42%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .universe.is-on #uniFilm { animation: none; }
+}

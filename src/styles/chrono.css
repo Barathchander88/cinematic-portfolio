@@ -330,6 +330,15 @@
   opacity: calc(var(--in, 0) * (.42 + .58 * var(--near, 0)));
 }
 .chrono.is-portrait .chrono__hint { top: auto; bottom: clamp(18px, 4vh, 44px); }
+/* the clock's ring and hand own the top of a phone screen, so the title sits
+   bottom-left on the floor instead; the hint keeps the bottom-right to itself
+   (the second note would land on top of it) */
+.chrono.is-portrait .chrono__title {
+  top: auto;
+  bottom: clamp(18px, 4vh, 44px);
+  font-size: 14px;
+}
+.chrono.is-portrait .chrono__note--br { display: none; }
 
 @media (max-width: 760px) {
   .chrono { height: 200svh; }

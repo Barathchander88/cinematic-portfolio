@@ -12,6 +12,8 @@ import { program, unitQuad, texture, upload, bind, loadImage } from '../gl/rende
 import { V6, F6_PLATE, F6_MAN, F6_SMOKE } from '../gl/shaders6.js';
 
 const FRAME = [1600, 900];
+// frame px visible across a phone: the wordmark (~990px) plus a small margin
+const FIT_W_PORTRAIT = 1040;
 
 export class Finale {
   constructor(back, glB, front, glF) {
@@ -55,6 +57,14 @@ export class Finale {
     }
     this.cssW = w;
     this.cssH = h;
+    if (w / h < 0.75) {
+      // phones: covering a 16:9 frame leaves only his face and "RAT", so fit
+      // the wordmark's width instead and let the plate fade out above and
+      // below (F6_PLATE); the composition sits a little above centre
+      const s = w / FIT_W_PORTRAIT;
+      this.fit = { s, ox: (w - FRAME[0] * s) / 2, oy: h * 0.42 - (FRAME[1] * s) / 2 };
+      return;
+    }
     const s = Math.max(w / FRAME[0], h / FRAME[1]);
     this.fit = { s, ox: (w - FRAME[0] * s) / 2, oy: (h - FRAME[1] * s) / 2 };
   }

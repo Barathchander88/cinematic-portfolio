@@ -206,6 +206,18 @@
 .fin.is-portrait .f-cap--tl,
 .fin.is-portrait .f-cap--blw { display: none; }
 .fin.is-portrait .f-cap--quote { top: auto; bottom: 24vh; }
+/* frame 2 is cover-cropped to a quarter of its width on a phone: centre the
+   man rather than the car, and lift the footer off his shoes with a fade */
+.fin.is-portrait .fin__frame2 img { object-position: 63% 42%; }
+.fin.is-portrait .fin__frame2::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 26%;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.78));
+  pointer-events: none;
+}
 .fin.is-portrait .fin__bar {
   flex-direction: column;
   gap: 10px;
