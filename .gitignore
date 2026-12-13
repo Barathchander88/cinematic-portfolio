@@ -1,0 +1,15 @@
+# Allow-list: only the site and its build tools are versioned. Working media
+# (assets_src/), design references and scratch output stay local.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/vercel.json
+!/footer 2nd image.jpg
+!/src/
+!/public/
+!/tools/
+
+tools/__pycache__/
+public/media/*.tmp.*
+.DS_Store
