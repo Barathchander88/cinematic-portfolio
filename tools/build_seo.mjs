@@ -36,12 +36,28 @@ const PERSON = {
   name: 'Barath Chander E',
   alternateName: ['Barath Chander', 'Barath'],
   jobTitle: 'AI Engineer',
-  summary: 'AI engineer and full-stack developer building intelligent '
-    + 'applications, AI-powered products and workflow automation systems.',
+  // bio follows the LinkedIn headline: "AI-Engineer | Automation Engineer |
+  // Startup Tech Enthusiast | Rapid Prototyping & Scalable Solutions"
+  summary: 'AI engineer and automation engineer who builds AI-powered products, '
+    + 'workflow automation and full-stack web apps, with a focus on rapid '
+    + 'prototyping and scalable solutions.',
   email: 'barathchander88@gmail.com',
+  hometown: { city: 'Tiruppur', region: 'Tamil Nadu', country: 'IN', countryName: 'India' },
+  based: { city: 'Bengaluru', region: 'Karnataka', country: 'IN', countryName: 'India' },
+  education: {
+    school: 'Erode Sengunthar Engineering College',
+    place: { city: 'Perundurai', region: 'Tamil Nadu', country: 'IN' },
+    degree: 'B.E. Computer Science and Design',
+    year: '2025',
+  },
+  experience: [
+    { org: 'Zenanvibe', role: 'Project Associate', type: 'Internship',
+      start: '2025-01', end: '2025-09', label: 'Jan 2025 – Sep 2025', where: 'remote' },
+  ],
   sameAs: [
     'https://github.com/Barathchander88',
-    'https://www.linkedin.com/in/barath-chander-eb99972227',
+    'https://www.linkedin.com/in/barathchander882003',
+    'https://www.instagram.com/offx._bc_/',
   ],
 };
 
@@ -62,6 +78,16 @@ const projects = CARDS.map((c) => ({ id: c.id, title: c.title, ...(PROJECTS[c.id
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const place = (l) => ({
+  '@type': 'Place',
+  address: { '@type': 'PostalAddress', addressLocality: l.city, addressRegion: l.region, addressCountry: l.country },
+});
+const where = (l) => `${l.city}, ${l.region}${l.countryName ? `, ${l.countryName}` : ''}`;
+const ed = PERSON.education;
+const bio = `${PERSON.name} is an ${PERSON.summary} Originally from ${where(PERSON.hometown)}, `
+  + `${PERSON.name.split(' ')[0]} is based in ${where(PERSON.based)}, and holds a ${ed.degree} `
+  + `(${ed.year}) from ${ed.school}, ${ed.place.city}.`;
 
 // ---------------------------------------------------------------- JSON-LD --
 const personId = `${SITE}#person`;
@@ -94,11 +120,35 @@ const graph = [
     name: PERSON.name,
     alternateName: PERSON.alternateName,
     jobTitle: PERSON.jobTitle,
-    description: `${PERSON.name} is an ${PERSON.summary}`,
+    description: bio,
     url: SITE,
     image: `${SITE}public/og.jpg`,
     email: `mailto:${PERSON.email}`,
     sameAs: PERSON.sameAs,
+    homeLocation: place(PERSON.based),
+    alumniOf: [
+      {
+        '@type': 'EducationalOrganization',
+        name: ed.school,
+        address: { '@type': 'PostalAddress', addressLocality: ed.place.city, addressRegion: ed.place.region, addressCountry: ed.place.country },
+      },
+      // past roles, written with schema.org's Role pattern
+      ...PERSON.experience.map((x) => ({
+        '@type': 'OrganizationRole',
+        roleName: `${x.role} (${x.type})`,
+        startDate: x.start,
+        endDate: x.end,
+        alumniOf: { '@type': 'Organization', name: x.org },
+      })),
+    ],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: ed.degree,
+      credentialCategory: 'degree',
+      educationalLevel: 'Bachelor of Engineering',
+      dateCreated: ed.year,
+      recognizedBy: { '@type': 'EducationalOrganization', name: ed.school },
+    },
     knowsAbout: [
       'Artificial intelligence', 'Large language models', 'AI agents',
       'Workflow automation', 'Full-stack web development', ...TOOLS,
@@ -145,7 +195,7 @@ const yearsHtml = YEARS.map((y) =>
 
 const content = `<section class="sr-only" aria-labelledby="aboutTitle">
     <h2 id="aboutTitle">About ${esc(PERSON.name)}</h2>
-    <p>${esc(PERSON.name)} is an ${esc(PERSON.summary)} This portfolio presents
+    <p>${esc(bio)} This portfolio presents
       ${projects.length} projects — AI tools, client websites, web apps and automation — with
       live links and source code where they are public.</p>
 
@@ -155,6 +205,12 @@ const content = `<section class="sr-only" aria-labelledby="aboutTitle">
     <h3>Projects by ${esc(PERSON.name)}</h3>
 ${projectHtml}
 
+    <h3>Experience and education</h3>
+      <ul>
+${PERSON.experience.map((x) => `        <li>${esc(x.role)} (${esc(x.type.toLowerCase())}), ${esc(x.org)} — ${esc(x.label)}, ${esc(x.where)}.</li>`).join('\n')}
+        <li>${esc(ed.degree)}, ${esc(ed.school)}, ${esc(ed.place.city)}, ${esc(ed.place.region)} — ${esc(ed.year)}.</li>
+      </ul>
+
     <h3>Journey</h3>
       <ol>
 ${yearsHtml}
@@ -163,8 +219,9 @@ ${yearsHtml}
     <h3>How to contact ${esc(PERSON.name)}</h3>
     <p>Email <a tabindex="-1" href="mailto:${esc(PERSON.email)}">${esc(PERSON.email)}</a>,
       or find ${esc(PERSON.name.split(' ')[0])} on
-      <a tabindex="-1" href="${esc(PERSON.sameAs[0])}">GitHub</a> and
-      <a tabindex="-1" href="${esc(PERSON.sameAs[1])}">LinkedIn</a>.</p>
+      <a tabindex="-1" href="${esc(PERSON.sameAs[0])}">GitHub</a>,
+      <a tabindex="-1" href="${esc(PERSON.sameAs[1])}">LinkedIn</a> and
+      <a tabindex="-1" href="${esc(PERSON.sameAs[2])}">Instagram</a>.</p>
   </section>`;
 
 function inject(src, name, body) {
@@ -200,12 +257,19 @@ Sitemap: ${SITE}sitemap.xml
 
 const llms = `# ${PERSON.name}
 
-> ${PERSON.name} is an ${PERSON.summary}
+> ${bio}
 
 Portfolio: ${SITE}
 Contact: ${PERSON.email}
 GitHub: ${PERSON.sameAs[0]}
 LinkedIn: ${PERSON.sameAs[1]}
+Instagram: ${PERSON.sameAs[2]}
+Location: ${where(PERSON.based)} (from ${where(PERSON.hometown)})
+
+## Experience and education
+
+${PERSON.experience.map((x) => `- ${x.role} (${x.type.toLowerCase()}), ${x.org}: ${x.label}, ${x.where}`).join('\n')}
+- ${ed.degree}, ${ed.school}, ${ed.place.city}, ${ed.place.region}: ${ed.year}
 
 ## Tools and skills
 
