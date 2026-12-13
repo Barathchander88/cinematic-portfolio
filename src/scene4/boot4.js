@@ -15,6 +15,7 @@ import { createGL } from '../gl/renderer.js';
 import { Gallery } from './gallery.js';
 import { CARDS, PERSON, fitCover } from './layout4.js';
 import { initSheet } from './sheet4.js';
+import { PROJECTS } from './projects4.js';
 import { sample4, cardIn, popEase, T4 } from './timeline4.js';
 
 const damp = (v, to, k, dt) => v + (to - v) * (1 - Math.exp(-k * dt));
@@ -50,13 +51,15 @@ export async function initGallery() {
     el.type = 'button';
     el.className = 'g-card';
     el.dataset.i = String(i);
-    el.setAttribute('aria-label', `Project — ${c.title}`);
+    const pj = PROJECTS[c.id] || {};
+    el.setAttribute('aria-label',
+      `${pj.name ? `${pj.name}: ` : ''}${c.title} — open project details`);
     el.style.setProperty('--tint',
       `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.5)`);
     el.style.zIndex = String(10 + Math.round((1 - c.depth) * 20));
     el.style.setProperty('--i', String(i));   // float dephasing
     el.innerHTML = `<span class="g-card__in">`
-      + `<img src="public/projects/${c.id}.webp" alt="" `
+      + `<img src="public/projects/${c.id}.webp" alt="${pj.name || c.title} project screen" `
       + `draggable="false" loading="eager" decoding="async"></span>`;
     deck.appendChild(el);
     return el;

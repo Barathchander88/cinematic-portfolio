@@ -9,6 +9,9 @@
 !/src/
 !/public/
 !/tools/
+!/robots.txt
+!/sitemap.xml
+!/llms.txt
 
 tools/__pycache__/
 public/media/*.tmp.*

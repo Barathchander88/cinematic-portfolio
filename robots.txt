@@ -1,0 +1,6 @@
+# Barath Chander E — portfolio
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://barathchander.vercel.app/sitemap.xml

@@ -1,0 +1,38 @@
+# Barath Chander E
+
+> Barath Chander E is an AI engineer and full-stack developer building intelligent applications, AI-powered products and workflow automation systems.
+
+Portfolio: https://barathchander.vercel.app/
+Contact: barathchander88@gmail.com
+GitHub: https://github.com/Barathchander88
+LinkedIn: https://www.linkedin.com/in/barath-chander-eb99972227
+
+## Tools and skills
+
+Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor, n8n, Make, Python, React, Node.js, PostgreSQL, MongoDB, Supabase, Vercel, AWS
+
+## Projects
+
+- **BGV Report Studio**: Employee background-verification reports, generated as branded PDFs. — React, TypeScript, Vite, React-PDF, Supabase, Vercel
+- **Refix Systems**: Certified refurbished laptops, sold and serviced online. [live](https://refixsystem.com) — Next.js, TypeScript, Tailwind, Supabase, Razorpay, Resend
+- **RK Advertising Agency**: An 18-page website for a digital marketing & advertising agency. — React, TypeScript, Vite, Tailwind, React Router
+- **Performance-Marketing Portfolio**: A portfolio for a senior performance-marketing specialist. — Next.js, TypeScript, Tailwind, Framer Motion, Recharts, Resend
+- **AI Media Generation**: Images, ad creatives and short videos, generated with AI. — Generative AI, Python, Automation
+- **VidSearch**: Search YouTube & Instagram, pull comments, download media. [source](https://github.com/Barathchander88/VidSearch) — JavaScript, Node.js, yt-dlp
+- **Jewel Bill Vault**: Billing and inventory for a jewellery shop. [live](https://jewel-dusky.vercel.app) — React, TypeScript, Vite, shadcn/ui, Supabase, Recharts
+- **Social Media Generation**: Posts written, designed and scheduled by AI. — Generative AI, Automation, APIs
+- **Laaraa Sourcing India**: Website for an apparel sourcing company. [live](https://laaraasourcingindia.vercel.app) · [source](https://github.com/Barathchander88/laaraasourcingindia) — HTML, CSS, JavaScript
+- **LinkedIn AI Image Generator**: On-brand LinkedIn visuals from a single prompt. — Generative AI, Python
+- **LifeOps**: An AI assistant that tells you what you can safely spend. — Next.js, TypeScript, Supabase, Claude API, Vitest
+- **FlowMedic**: AI debugging and safe recovery for API & automation workflows. — TypeScript, Node.js, SQLite, pnpm monorepo
+- **Personal Learning OS**: Create, visualise and track your learning roadmaps. [live](https://learning-os-opal.vercel.app) — Next.js, TypeScript, React Flow, Supabase, Zustand
+- **Nila Aqua Systems**: Website for a water purifier & filtration company. — React, Vite, Tailwind
+
+## Journey
+
+- 2021, Beginning: Engineering, CS & Design, Bigger dreams
+- 2022, Exploration: C & C++, Embedded & IoT, First commits
+- 2023, Foundations: Learning code, Building logic, Exploring tech
+- 2024, Full stack: MERN stack, Client websites, Shipped live
+- 2025, Momentum: Zenanvibe intern, Graduated B.E., AI engineer
+- 2026, Next chapter: AI engineering, Smart automation, Still building
