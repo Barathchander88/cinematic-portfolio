@@ -8,8 +8,24 @@
     {
       "source": "/public/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "barathchander-e.vercel.app"
+        }
+      ],
+      "destination": "https://barathchander.vercel.app/$1",
+      "permanent": true
     }
   ]
 }
