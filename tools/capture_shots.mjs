@@ -13,8 +13,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW
-  || path.join(os.homedir(), 'neurobit/barath/refix-systems/node_modules/playwright-core'));
+// PW=/path/to/node_modules/playwright-core when it isn't installed here
+const { chromium } = require(process.env.PW || 'playwright-core');
 
 const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const OUT = path.join(ROOT, 'public', 'projects', 'shots');
