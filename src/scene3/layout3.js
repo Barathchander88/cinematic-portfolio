@@ -33,12 +33,12 @@ export const YEARS = [
   {
     year: 2025,
     key: 'Momentum',
-    lines: ['Zenanvibe project associate', 'Graduated B.E.', 'AI engineer'],
+    lines: ['Zenanvibe project associate', 'Graduated B.E.', 'Joined Hodos360'],
   },
   {
     year: 2026,
     key: 'Next chapter',
-    lines: ['AI engineering', 'Smart automation', 'Still building'],
+    lines: ['AI & ML developer, Hodos360', 'Smart automation', 'Still building'],
   },
 ];
 

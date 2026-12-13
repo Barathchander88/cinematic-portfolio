@@ -1,6 +1,6 @@
 # Barath Chander E
 
-> Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Originally from Tiruppur, Tamil Nadu, India, Barath is based in Bengaluru, Karnataka, India, and holds a B.E. Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai.
+> Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Barath works as an AI & ML Developer at Hodos360. Originally from Tiruppur, Tamil Nadu, India, he is based in Bengaluru, Karnataka, India, and holds a B.E. Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai.
 
 Portfolio: https://barathchander.vercel.app/
 Contact: barathchander88@gmail.com
@@ -11,6 +11,7 @@ Location: Bengaluru, Karnataka, India (from Tiruppur, Tamil Nadu, India)
 
 ## Experience and education
 
+- AI & ML Developer (full-time), Hodos360: Oct 2025 – present, Bengaluru, on-site
 - Project Associate (internship), Zenanvibe: Jan 2025 – Sep 2025, remote
 - B.E. Computer Science and Design, Erode Sengunthar Engineering College, Perundurai, Tamil Nadu: 2025
 
@@ -41,5 +42,5 @@ Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor
 - 2022, Exploration: C & C++, Embedded & IoT, First commits
 - 2023, Foundations: Learning code, Building logic, Exploring tech
 - 2024, Full stack: MERN stack, Client websites, Shipped live
-- 2025, Momentum: Zenanvibe project associate, Graduated B.E., AI engineer
-- 2026, Next chapter: AI engineering, Smart automation, Still building
+- 2025, Momentum: Zenanvibe project associate, Graduated B.E., Joined Hodos360
+- 2026, Next chapter: AI & ML developer, Hodos360, Smart automation, Still building

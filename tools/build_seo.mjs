@@ -50,6 +50,8 @@ const PERSON = {
     degree: 'B.E. Computer Science and Design',
     year: '2025',
   },
+  current: { org: 'Hodos360', role: 'AI & ML Developer', type: 'Full-time',
+    start: '2025-10', label: 'Oct 2025 – present', where: 'Bengaluru, on-site' },
   experience: [
     { org: 'Zenanvibe', role: 'Project Associate', type: 'Internship',
       start: '2025-01', end: '2025-09', label: 'Jan 2025 – Sep 2025', where: 'remote' },
@@ -85,8 +87,10 @@ const place = (l) => ({
 });
 const where = (l) => `${l.city}, ${l.region}${l.countryName ? `, ${l.countryName}` : ''}`;
 const ed = PERSON.education;
-const bio = `${PERSON.name} is an ${PERSON.summary} Originally from ${where(PERSON.hometown)}, `
-  + `${PERSON.name.split(' ')[0]} is based in ${where(PERSON.based)}, and holds a ${ed.degree} `
+const cur = PERSON.current;
+const bio = `${PERSON.name} is an ${PERSON.summary} ${PERSON.name.split(' ')[0]} works as an `
+  + `${cur.role} at ${cur.org}. Originally from ${where(PERSON.hometown)}, `
+  + `he is based in ${where(PERSON.based)}, and holds a ${ed.degree} `
   + `(${ed.year}) from ${ed.school}, ${ed.place.city}.`;
 
 // ---------------------------------------------------------------- JSON-LD --
@@ -126,6 +130,17 @@ const graph = [
     email: `mailto:${PERSON.email}`,
     sameAs: PERSON.sameAs,
     homeLocation: place(PERSON.based),
+    worksFor: {
+      '@type': 'OrganizationRole',
+      roleName: cur.role,
+      startDate: cur.start,
+      worksFor: { '@type': 'Organization', name: cur.org },
+    },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: cur.role,
+      occupationLocation: { '@type': 'City', name: PERSON.based.city },
+    },
     alumniOf: [
       {
         '@type': 'EducationalOrganization',
@@ -207,6 +222,7 @@ ${projectHtml}
 
     <h3>Experience and education</h3>
       <ul>
+        <li>${esc(cur.role)} (${esc(cur.type.toLowerCase())}), ${esc(cur.org)} — ${esc(cur.label)}, ${esc(cur.where)}.</li>
 ${PERSON.experience.map((x) => `        <li>${esc(x.role)} (${esc(x.type.toLowerCase())}), ${esc(x.org)} — ${esc(x.label)}, ${esc(x.where)}.</li>`).join('\n')}
         <li>${esc(ed.degree)}, ${esc(ed.school)}, ${esc(ed.place.city)}, ${esc(ed.place.region)} — ${esc(ed.year)}.</li>
       </ul>
@@ -268,6 +284,7 @@ Location: ${where(PERSON.based)} (from ${where(PERSON.hometown)})
 
 ## Experience and education
 
+- ${cur.role} (${cur.type.toLowerCase()}), ${cur.org}: ${cur.label}, ${cur.where}
 ${PERSON.experience.map((x) => `- ${x.role} (${x.type.toLowerCase()}), ${x.org}: ${x.label}, ${x.where}`).join('\n')}
 - ${ed.degree}, ${ed.school}, ${ed.place.city}, ${ed.place.region}: ${ed.year}
 
