@@ -72,6 +72,12 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
+/* the page still scrolls (wheel, trackpad, keys, touch); only the browser's
+   scrollbar is hidden, so nothing sits on the edge of the full-bleed scenes */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { display: none; }
+
 /* nothing may paint before the sequence is ready to start on true black */
 html.is-booting .furniture,
 html.is-booting .hdr { opacity: 0; }
