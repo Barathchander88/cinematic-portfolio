@@ -88,7 +88,8 @@ const PERSON = {
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const INDEX = path.join(ROOT, 'index.html');
-const today = new Date().toISOString().slice(0, 10);
+const now = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
+const today = now.slice(0, 10);
 
 let html = fs.readFileSync(INDEX, 'utf8');
 
@@ -134,7 +135,7 @@ const graph = [
     mainEntity: { '@id': personId },
     about: { '@id': personId },
     primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}public/og.jpg`, width: 1200, height: 630 },
-    dateModified: today,
+    dateModified: now,
   },
   {
     '@type': 'WebSite',
