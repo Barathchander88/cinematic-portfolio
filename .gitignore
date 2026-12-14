@@ -12,6 +12,8 @@
 !/robots.txt
 !/sitemap.xml
 !/llms.txt
+!/llms-full.txt
+!/about/
 !/2ca6b38e94f9808fbcee040ec5f495c5.txt
 
 tools/__pycache__/

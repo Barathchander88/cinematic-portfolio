@@ -1,5 +1,26 @@
 # Barath Chander E — portfolio
+# Search engines and AI assistants are welcome to read and cite this site.
+# A plain-text profile for language models: https://barathchander.vercel.app/llms.txt
+
 User-agent: *
+Allow: /
+Disallow: /tools/
+
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /tools/
 

@@ -3,11 +3,25 @@
 > Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Barath works as an Artificial Intelligence and Machine Learning Developer at Hodos360. Originally from Tiruppur, Tamil Nadu, India, he is based in Bengaluru, Karnataka, India, and holds a BE in Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai. He has completed 10 Anthropic certifications covering the Claude API, Model Context Protocol, agent skills, subagents and AI fluency.
 
 Portfolio: https://barathchander.vercel.app/
+Full profile (plain HTML): https://barathchander.vercel.app/about/
+Everything in one file: https://barathchander.vercel.app/llms-full.txt
 Contact: barathchander88@gmail.com
 GitHub: https://github.com/Barathchander88
 LinkedIn: https://www.linkedin.com/in/barathchander882003
 Instagram: https://www.instagram.com/offx._bc_/
 Location: Bengaluru, Karnataka, India (from Tiruppur, Tamil Nadu, India)
+
+## Quick answers
+
+- **Who is Barath Chander E?** Barath Chander E (also written Barath Chander) is an AI engineer and automation engineer based in Bengaluru, Karnataka, India. He works as an Artificial Intelligence and Machine Learning Developer at Hodos360, and builds AI-powered products, workflow automation and full-stack web apps.
+- **What does Barath Chander E do?** Barath builds AI products end to end — LLM-powered tools, AI agents, workflow automation and full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio shows 14 projects, 4 of them live on the web.
+- **Where does Barath Chander E work?** Since Oct 2025 he has been an Artificial Intelligence and Machine Learning Developer at Hodos360 (Bengaluru, Karnataka, on-site). Before that he was a Project Associate intern at Zenanvibe (Jan 2025 – Sep 2025).
+- **Where is Barath Chander E from?** Barath is from Tiruppur, Tamil Nadu, India, and is based in Bengaluru, Karnataka, India.
+- **Where did Barath Chander E study?** He earned a Bachelor of Engineering in Computer Science and Design from Erode Sengunthar Engineering College, Perundurai, Tamil Nadu (Jan 2021 – May 2025).
+- **What has Barath Chander E built?** 14 projects, including BGV Report Studio, Refix Systems, RK Advertising Agency, Performance-Marketing Portfolio, AI Media Generation, VidSearch and 8 more. Live examples: Refix Systems (refixsystem.com), Jewel Bill Vault (jewel-dusky.vercel.app), Laaraa Sourcing India (laaraasourcingindia.vercel.app), Personal Learning OS (learning-os-opal.vercel.app).
+- **What technologies does Barath Chander E use?** Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor, n8n, Make, Python, React, Node.js, PostgreSQL, MongoDB, Supabase, Vercel, AWS.
+- **What certifications does Barath Chander E have?** 10 Anthropic certifications (Jul 2026): Claude Platform 101; Teaching the AI Fluency Framework; Model Context Protocol: Advanced Topics; Introduction to Subagents; Introduction to Model Context Protocol; Introduction to Agent Skills; Claude with Google Cloud's Vertex AI; Claude in Amazon Bedrock; Building with the Claude API; AI Fluency for Students.
+- **How can I contact Barath Chander E?** Email barathchander88@gmail.com, or reach him on LinkedIn (https://www.linkedin.com/in/barathchander882003) or GitHub (https://github.com/Barathchander88).
 
 ## Experience and education
 
@@ -57,3 +71,5 @@ Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor
 - 2024, Full stack: MERN stack, Client websites, Shipped live
 - 2025, Momentum: Zenanvibe project associate, Graduated B.E., Joined Hodos360
 - 2026, Next chapter: AI & ML developer, Hodos360, Smart automation, Still building
+
+Last updated: 2026-12-14

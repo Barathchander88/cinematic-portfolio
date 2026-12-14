@@ -1,0 +1,159 @@
+# Barath Chander E
+
+> Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Barath works as an Artificial Intelligence and Machine Learning Developer at Hodos360. Originally from Tiruppur, Tamil Nadu, India, he is based in Bengaluru, Karnataka, India, and holds a BE in Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai. He has completed 10 Anthropic certifications covering the Claude API, Model Context Protocol, agent skills, subagents and AI fluency.
+
+Portfolio: https://barathchander.vercel.app/
+Full profile (plain HTML): https://barathchander.vercel.app/about/
+Everything in one file: https://barathchander.vercel.app/llms-full.txt
+Contact: barathchander88@gmail.com
+GitHub: https://github.com/Barathchander88
+LinkedIn: https://www.linkedin.com/in/barathchander882003
+Instagram: https://www.instagram.com/offx._bc_/
+Location: Bengaluru, Karnataka, India (from Tiruppur, Tamil Nadu, India)
+
+## Quick answers
+
+- **Who is Barath Chander E?** Barath Chander E (also written Barath Chander) is an AI engineer and automation engineer based in Bengaluru, Karnataka, India. He works as an Artificial Intelligence and Machine Learning Developer at Hodos360, and builds AI-powered products, workflow automation and full-stack web apps.
+- **What does Barath Chander E do?** Barath builds AI products end to end — LLM-powered tools, AI agents, workflow automation and full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio shows 14 projects, 4 of them live on the web.
+- **Where does Barath Chander E work?** Since Oct 2025 he has been an Artificial Intelligence and Machine Learning Developer at Hodos360 (Bengaluru, Karnataka, on-site). Before that he was a Project Associate intern at Zenanvibe (Jan 2025 – Sep 2025).
+- **Where is Barath Chander E from?** Barath is from Tiruppur, Tamil Nadu, India, and is based in Bengaluru, Karnataka, India.
+- **Where did Barath Chander E study?** He earned a Bachelor of Engineering in Computer Science and Design from Erode Sengunthar Engineering College, Perundurai, Tamil Nadu (Jan 2021 – May 2025).
+- **What has Barath Chander E built?** 14 projects, including BGV Report Studio, Refix Systems, RK Advertising Agency, Performance-Marketing Portfolio, AI Media Generation, VidSearch and 8 more. Live examples: Refix Systems (refixsystem.com), Jewel Bill Vault (jewel-dusky.vercel.app), Laaraa Sourcing India (laaraasourcingindia.vercel.app), Personal Learning OS (learning-os-opal.vercel.app).
+- **What technologies does Barath Chander E use?** Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor, n8n, Make, Python, React, Node.js, PostgreSQL, MongoDB, Supabase, Vercel, AWS.
+- **What certifications does Barath Chander E have?** 10 Anthropic certifications (Jul 2026): Claude Platform 101; Teaching the AI Fluency Framework; Model Context Protocol: Advanced Topics; Introduction to Subagents; Introduction to Model Context Protocol; Introduction to Agent Skills; Claude with Google Cloud's Vertex AI; Claude in Amazon Bedrock; Building with the Claude API; AI Fluency for Students.
+- **How can I contact Barath Chander E?** Email barathchander88@gmail.com, or reach him on LinkedIn (https://www.linkedin.com/in/barathchander882003) or GitHub (https://github.com/Barathchander88).
+
+## Experience and education
+
+- Artificial Intelligence and Machine Learning Developer (full-time), Hodos360 — Oct 2025 – present, Bengaluru, Karnataka, on-site. Skills: MERN Stack, Python, Artificial Intelligence (AI), Machine Learning, Vibe coding, GHL.
+- Project Associate (internship), Zenanvibe — Jan 2025 – Sep 2025, Tirunelveli, Tamil Nadu, remote. Skills: MERN Stack, Python, Frontend development.
+- Bachelor of Engineering (BE), Computer Science and Design, Erode Sengunthar Engineering College, Perundurai, Tamil Nadu: Jan 2021 – May 2025, grade A
+
+## Certifications (Anthropic, Jul 2026)
+
+- [Claude Platform 101](https://verify.skilljar.com/c/fg3rab5zdwdh)
+- [Teaching the AI Fluency Framework](https://verify.skilljar.com/c/tb9c976y48jy)
+- [Model Context Protocol: Advanced Topics](https://verify.skilljar.com/c/mvdsvrbzmztx)
+- [Introduction to Subagents](https://verify.skilljar.com/c/rakvr7g6d2jh)
+- [Introduction to Model Context Protocol](https://verify.skilljar.com/c/wycg6wfg9yar)
+- [Introduction to Agent Skills](https://verify.skilljar.com/c/d6nc9gveuwgb)
+- [Claude with Google Cloud's Vertex AI](https://verify.skilljar.com/c/5uzjdkjqfgah)
+- [Claude in Amazon Bedrock](https://verify.skilljar.com/c/yt38fffmwatu)
+- [Building with the Claude API](https://verify.skilljar.com/c/iofafg5f4soy)
+- [AI Fluency for Students](https://verify.skilljar.com/c/rrz5co3h2kfk)
+
+## Tools and skills
+
+Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor, n8n, Make, Python, React, Node.js, PostgreSQL, MongoDB, Supabase, Vercel, AWS
+
+## Projects
+
+### BGV Report Studio — Verified In Minutes
+Employee background-verification reports, generated as branded PDFs. A web app that turns a verification case into a finished, print-ready A4 report: candidate details, every check with its proof images, and an executive summary. Reports are saved to the cloud, and an admin area lets the team search, edit and reprint them.
+- Built with: React, TypeScript, Vite, React-PDF, Supabase, Vercel
+- Role: Design & full-stack build
+- Type: Internal tool for a verification firm
+- On the portfolio: https://barathchander.vercel.app/#project-p01_timeless
+
+### Refix Systems — Laptops Made New Again
+Certified refurbished laptops, sold and serviced online. A full e-commerce store for a Hyderabad refurbished-laptop business: catalogue, cart, online payments, accounts and order history, plus repair, AMC and upgrade service pages and an admin panel to run it all.
+- Built with: Next.js, TypeScript, Tailwind, Supabase, Razorpay, Resend
+- Role: Design & full-stack build
+- Status: Live
+- Live: https://refixsystem.com
+- On the portfolio: https://barathchander.vercel.app/#project-p02_game
+
+### RK Advertising Agency — Make Brands Visible
+An 18-page website for a digital marketing & advertising agency. A fast, fully pre-rendered marketing site: home, about, a page for each of the 13 services, contact and privacy, with lead forms wired straight to the agency’s inbox.
+- Built with: React, TypeScript, Vite, Tailwind, React Router
+- Role: Design & build
+- Pages: 18
+- On the portfolio: https://barathchander.vercel.app/#project-p03_build
+
+### Performance-Marketing Portfolio — Impressions That Count
+A portfolio for a senior performance-marketing specialist. Case studies across YouTube, Display and Google Ads with results charts, a built-in admin editor for updating campaigns, and a contact form with email delivery.
+- Built with: Next.js, TypeScript, Tailwind, Framer Motion, Recharts, Resend
+- Role: Design & full-stack build
+- Type: Client portfolio
+- On the portfolio: https://barathchander.vercel.app/#project-p04_driven
+
+### AI Media Generation — Ideas Into Reality
+Images, ad creatives and short videos, generated with AI. A production pipeline that turns a brief into on-brand images, ad variations and short-form video using generative models, with review and export built in.
+- Built with: Generative AI, Python, Automation
+- Role: AI engineering
+- On the portfolio: https://barathchander.vercel.app/#project-p05_ideas
+
+### VidSearch — Search Every Video
+Search YouTube & Instagram, pull comments, download media. A lightweight tool that searches YouTube and Instagram, gathers the comments on any video, and downloads media through a small Node service wrapped around yt-dlp.
+- Built with: JavaScript, Node.js, yt-dlp
+- Role: Solo build
+- Source: https://github.com/Barathchander88/VidSearch
+- On the portfolio: https://barathchander.vercel.app/#project-p06_sound
+
+### Jewel Bill Vault — Billing That Shines
+Billing and inventory for a jewellery shop. Generates and prints bills, tracks stock with out-of-stock alerts, and produces weekly, monthly and yearly collection statements with a payment-method breakdown.
+- Built with: React, TypeScript, Vite, shadcn/ui, Supabase, Recharts
+- Role: Full-stack build
+- Status: Live
+- Live: https://jewel-dusky.vercel.app
+- On the portfolio: https://barathchander.vercel.app/#project-p07_food
+
+### Social Media Generation — Posts On Autopilot
+Posts written, designed and scheduled by AI. An AI pipeline that drafts captions, generates matching visuals and queues posts across social platforms, so a content calendar runs on autopilot.
+- Built with: Generative AI, Automation, APIs
+- Role: AI engineering
+- On the portfolio: https://barathchander.vercel.app/#project-p08_travel
+
+### Laaraa Sourcing India — Sourcing Made Simple
+Website for an apparel sourcing company. A hand-built site presenting the company’s products, sourcing services and quality inspection process, with a contact path for international buyers.
+- Built with: HTML, CSS, JavaScript
+- Role: Design & build
+- Status: Live
+- Live: https://laaraasourcingindia.vercel.app
+- Source: https://github.com/Barathchander88/laaraasourcingindia
+- On the portfolio: https://barathchander.vercel.app/#project-p09_space
+
+### LinkedIn AI Image Generator — Creativity Meets AI
+On-brand LinkedIn visuals from a single prompt. Turns a post idea into ready-to-publish LinkedIn imagery in a consistent visual style, so personal and company pages can post more without a designer.
+- Built with: Generative AI, Python
+- Role: AI engineering
+- On the portfolio: https://barathchander.vercel.app/#project-p10_play
+
+### LifeOps — Spend With Clarity
+An AI assistant that tells you what you can safely spend. Turns income, expenses, subscriptions and goals into one clear answer: what is safe to spend right now, and can I afford this? Built in 12 phases with 160 unit tests.
+- Built with: Next.js, TypeScript, Supabase, Claude API, Vitest
+- Role: Product, design & build
+- Status: In private beta
+- On the portfolio: https://barathchander.vercel.app/#project-p11_cleaner
+
+### FlowMedic — Workflows That Heal
+AI debugging and safe recovery for API & automation workflows. A self-hosted incident workspace for engineering teams: intake with secret redaction, automatic classification and severity scoring, and a tamper-evident audit trail, building toward AI-suggested, safely-applied fixes.
+- Built with: TypeScript, Node.js, SQLite, pnpm monorepo
+- Role: Architecture & build
+- Status: In development
+- On the portfolio: https://barathchander.vercel.app/#project-p12_steps
+
+### Personal Learning OS — Learning Mapped
+Create, visualise and track your learning roadmaps. Roadmaps as living graphs: plan a skill path, see how topics connect, and track progress node by node. Think roadmap.sh meets Notion and Linear.
+- Built with: Next.js, TypeScript, React Flow, Supabase, Zustand
+- Role: Product, design & build
+- Status: In development
+- Live: https://learning-os-opal.vercel.app
+- On the portfolio: https://barathchander.vercel.app/#project-p13_learning
+
+### Nila Aqua Systems — Pure Water Online
+Website for a water purifier & filtration company. A clean three-page site for homes, businesses and industry: the treatment process explained stage by stage, every solution laid out, and one-tap WhatsApp enquiries.
+- Built with: React, Vite, Tailwind
+- Role: Design & build
+- On the portfolio: https://barathchander.vercel.app/#project-p14_aqua
+
+## Journey
+
+- 2021, Beginning: Engineering, CS & Design, Bigger dreams
+- 2022, Exploration: C & C++, Embedded & IoT, First commits
+- 2023, Foundations: Learning code, Building logic, Exploring tech
+- 2024, Full stack: MERN stack, Client websites, Shipped live
+- 2025, Momentum: Zenanvibe project associate, Graduated B.E., Joined Hodos360
+- 2026, Next chapter: AI & ML developer, Hodos360, Smart automation, Still building
+
+Last updated: 2026-12-14

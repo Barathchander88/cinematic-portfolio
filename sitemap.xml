@@ -8,4 +8,8 @@
       <image:loc>https://barathchander.vercel.app/public/og.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://barathchander.vercel.app/about/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
 </urlset>

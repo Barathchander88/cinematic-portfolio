@@ -7,7 +7,7 @@
 
 const SITE = 'https://barathchander.vercel.app/';
 const KEY = '2ca6b38e94f9808fbcee040ec5f495c5';
-const urls = [SITE, `${SITE}llms.txt`];
+const urls = [SITE, `${SITE}about/`, `${SITE}llms.txt`, `${SITE}llms-full.txt`];
 
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
