@@ -30,7 +30,7 @@ import { PROJECTS } from '../src/scene4/projects4.js';
 import { CARDS } from '../src/scene4/layout4.js';
 import { YEARS } from '../src/scene3/layout3.js';
 
-const SITE = 'https://barathchander.vercel.app/';
+const SITE = 'https://barathchander.is-a.dev/';
 
 const PERSON = {
   name: 'Barath Chander E',

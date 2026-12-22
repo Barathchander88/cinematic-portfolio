@@ -1,6 +1,6 @@
 # Barath Chander E — portfolio
 # Search engines and AI assistants are welcome to read and cite this site.
-# A plain-text profile for language models: https://barathchander.vercel.app/llms.txt
+# A plain-text profile for language models: https://barathchander.is-a.dev/llms.txt
 
 User-agent: *
 Allow: /
@@ -24,4 +24,4 @@ User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://barathchander.vercel.app/sitemap.xml
+Sitemap: https://barathchander.is-a.dev/sitemap.xml

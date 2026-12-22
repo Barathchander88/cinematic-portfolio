@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://barathchander.vercel.app/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://barathchander.is-a.dev/</loc>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
-      <image:loc>https://barathchander.vercel.app/public/og.jpg</image:loc>
+      <image:loc>https://barathchander.is-a.dev/public/og.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://barathchander.vercel.app/about/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://barathchander.is-a.dev/about/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

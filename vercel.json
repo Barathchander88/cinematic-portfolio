@@ -24,7 +24,7 @@
           "value": "barathchander-e.vercel.app"
         }
       ],
-      "destination": "https://barathchander.vercel.app/$1",
+      "destination": "https://barathchander.is-a.dev/$1",
       "permanent": true
     }
   ]

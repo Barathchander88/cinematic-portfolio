@@ -5,7 +5,7 @@
 // The key below is public by design: IndexNow proves ownership by fetching
 // https://<site>/<key>.txt, which is committed at the repo root.
 
-const SITE = 'https://barathchander.vercel.app/';
+const SITE = 'https://barathchander.is-a.dev/';
 const KEY = '2ca6b38e94f9808fbcee040ec5f495c5';
 const urls = [SITE, `${SITE}about/`, `${SITE}llms.txt`, `${SITE}llms-full.txt`];
 
