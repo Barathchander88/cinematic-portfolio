@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+
 // Tell Bing (and the other IndexNow engines: Yandex, Seznam, Naver...) that
 // the site changed, so they re-crawl it now instead of whenever they get to it.
 // Run after a production deploy:   node tools/indexnow.mjs
@@ -7,7 +9,10 @@
 
 const SITE = 'https://barathchander.is-a.dev/';
 const KEY = '2ca6b38e94f9808fbcee040ec5f495c5';
-const urls = [SITE, `${SITE}about/`, `${SITE}llms.txt`, `${SITE}llms-full.txt`];
+// every page in the sitemap, plus the plain-text profiles
+const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  .concat([`${SITE}llms.txt`, `${SITE}llms-full.txt`]);
 
 const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',

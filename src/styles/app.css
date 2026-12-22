@@ -147,7 +147,7 @@ html.is-booting .hdr { opacity: 0; }
      text fill is transparent, so `color` alone paints nothing and the mark
      comes out as bare grey texture. */
   background-color: var(--ink);
-  background-image: url('../../public/tex/grunge.png');
+  background-image: url('../../public/tex/grunge.webp');
   background-size: 260px;
   background-blend-mode: multiply;
   -webkit-background-clip: text;
@@ -419,7 +419,7 @@ html.is-booting .hdr { opacity: 0; }
   line-height: 1.06;
   color: var(--ink);
   background-color: var(--ink);
-  background-image: url('../../public/tex/grunge.png');
+  background-image: url('../../public/tex/grunge.webp');
   background-size: 300px;
   background-blend-mode: multiply;
   -webkit-background-clip: text;
@@ -494,6 +494,32 @@ html.is-booting .hdr { opacity: 0; }
   transition: background .35s, border-color .35s, letter-spacing .35s;
 }
 .boot__enter:hover { background: var(--ink); border-color: var(--ink); letter-spacing: .4em; }
+
+/* only on a slow line: a quiet word under the hairline. A normal load has
+   lifted the boot screen long before it fades in. */
+.boot__note {
+  position: absolute;
+  top: calc(50% + 16px);
+  left: 0; right: 0;
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, .46);
+  font-family: var(--ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  visibility: hidden;
+  /* pure CSS, so it shows even while the scripts are still arriving. It
+     switches on through visibility, not from opacity 0: a compositor-only
+     fade never repaints, so the browser would not count it as content */
+  animation: bootNote .6s ease-out 2.6s forwards;
+}
+@keyframes bootNote {
+  from { visibility: visible; opacity: .02; }
+  to   { visibility: visible; opacity: 1; }
+}
+.boot__enter:not([hidden]) ~ .boot__note { visibility: hidden; }
 
 .fallback {
   position: absolute; inset: 0;

@@ -79,7 +79,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('../../public/tex/grain.png') repeat;
+  background: url('../../public/tex/grain.webp') repeat;
   background-size: 340px;
   opacity: 0.06;
   mix-blend-mode: overlay;

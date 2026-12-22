@@ -23,6 +23,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 const MEDIA = 'public/media/';
 const MIN_BLACK = 620;          // the darkness must be felt, even on a fast line
+const GIVE_UP = 9000;           // ms from navigation: start without waiting on the film
+const PHONE = matchMedia('(max-width: 820px), (max-height: 500px)').matches;
 
 const root = document.documentElement;
 const boot = document.getElementById('boot');
@@ -53,6 +55,21 @@ async function main() {
 
   if (!app.stage.ok) return degrade('WebGL unavailable');
 
+  const steps = 4;
+  let done = 0;
+  const tick = () => { bootFill.style.width = `${(++done / steps) * 100}%`; };
+
+  const startedAt = performance.now();
+
+  // nothing here depends on the manifest, so it all starts at once
+  const assets = Promise.all([
+    fontsReady().then(tick),
+    app.stage.loadTextures({
+      grunge: 'public/tex/grunge.webp',
+      grain: 'public/tex/grain.webp',
+    }).then(tick),
+  ]);
+
   let manifest;
   try {
     manifest = await fetch(`${MEDIA}manifest.json`).then((r) => r.json());
@@ -60,44 +77,47 @@ async function main() {
     return degrade('media manifest missing');
   }
 
-  const steps = 4;
-  let done = 0;
-  const tick = () => { bootFill.style.width = `${(++done / steps) * 100}%`; };
-
-  const startedAt = performance.now();
-
-  await Promise.all([
-    fontsReady().then(tick),
-    app.stage.loadTextures({
-      grunge: 'public/tex/grunge.png',
-      grain: 'public/tex/grain.png',
-    }).then(tick),
-  ]);
-
   const mk = (name, loopFade) => {
     const c = manifest.clips[name];
-    return new Clip({
-      src: [
+    // phones get a lighter encode of the same film (about half the bytes),
+    // H.264 first since every phone decodes it in hardware
+    const src = PHONE && c.phone
+      ? [
+        { url: MEDIA + c.phone.mp4, type: 'video/mp4' },
+        { url: MEDIA + c.phone.webm, type: 'video/webm' },
+      ]
+      : [
         { url: MEDIA + c.webm, type: 'video/webm' },
         { url: MEDIA + c.mp4, type: 'video/mp4' },
-      ],
+      ];
+    return new Clip({
+      src,
       poster: MEDIA + c.poster,
       w: c.w, h: c.h, track: c.track, loopFade,
     });
   };
-  app.clips.hero = mk('hero', 0.7);
+  app.clips.hero = mk('hero', 0.7);   // starts buffering now, alongside the rest
+  await assets;
 
   layout();
   window.addEventListener('resize', debounce(layout, 140));
   window.addEventListener('orientationchange', () => setTimeout(layout, 220));
 
-  await app.clips.hero.whenReady();
+  // A stalled film never holds the door shut: past GIVE_UP the sequence
+  // starts and the figure joins when its frames arrive. (A slow line also
+  // gets a quiet word under the hairline; that one is pure CSS.)
+  const heroReady = app.clips.hero.whenReady().then(() => true);
+  const ready = await Promise.race([heroReady,
+    wait(Math.max(0, GIVE_UP - performance.now())).then(() => false)]);
   tick();
 
   const held = performance.now() - startedAt;
   if (held < MIN_BLACK) await wait(MIN_BLACK - held);
 
-  const playing = await app.clips.hero.play();
+  // play() only settles once frames flow; on a stalled film don't wait for it
+  const playing = ready
+    ? await app.clips.hero.play()
+    : await Promise.race([app.clips.hero.play(), wait(700).then(() => true)]);
 
   // the later scenes build while the hero plays, so scrolling into them is
   // instant; each one runs only while it is actually on screen

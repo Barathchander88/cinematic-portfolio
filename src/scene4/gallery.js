@@ -28,7 +28,7 @@ export class Gallery {
   async load() {
     const [plate, grain] = await Promise.all([
       loadImage('public/projects/plate.jpg'),
-      loadImage('public/tex/grain.png'),
+      loadImage('public/tex/grain.webp'),
     ]);
     upload(this.gl, this.tex.plate, plate);
     upload(this.gl, this.tex.grain, grain);

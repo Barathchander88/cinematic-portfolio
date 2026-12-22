@@ -74,7 +74,7 @@ export class Chrono {
 
   async load() {
     const [grain, fig] = await Promise.all([
-      loadImage('public/tex/grain.png'),
+      loadImage('public/tex/grain.webp'),
       loadImage('public/years/figure.webp'),
     ]);
     upload(this.gl, this.tex.grain, grain);

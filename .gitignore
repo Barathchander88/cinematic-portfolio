@@ -17,6 +17,8 @@
 !/2ca6b38e94f9808fbcee040ec5f495c5.txt
 !/favicon.ico
 !/site.webmanifest
+!/projects/
+!/404.html
 
 tools/__pycache__/
 public/media/*.tmp.*

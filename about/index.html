@@ -44,7 +44,7 @@
       "about": {
         "@id": "https://barathchander.is-a.dev/#person"
       },
-      "dateModified": "2026-12-22T19:58:08+00:00",
+      "dateModified": "2026-12-22T20:30:34+00:00",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -395,13 +395,18 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{max-width:800px;margin:0 auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
 .brand{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.04em;color:var(--ink);text-decoration:none}
-.label,nav a{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:12.5px}
-nav a{text-decoration:none;color:var(--dim);margin-left:22px}
-nav a:hover{color:#fff}
+.label,nav a,.crumbs{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:12.5px}
+header nav a{text-decoration:none;color:var(--dim);margin-left:22px}
+header nav a:hover,header nav a[aria-current]{color:#fff}
+.crumbs{color:var(--dim);margin:8px 0 0;font-size:11.5px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:#fff}
 .hero{padding:clamp(40px,9vw,96px) 0 28px}
+.crumbs+.hero{padding-top:clamp(28px,6vw,64px)}
 .hero .label{color:var(--ink)}
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,10.4vw,96px);
   line-height:.92;letter-spacing:.005em;margin:.18em 0 .28em}
+h1.sm{font-size:clamp(38px,7.6vw,72px)}
 .lead{font-size:clamp(18px,2.2vw,21px);color:#cfcfcf;max-width:42em;margin:0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
   border:1px solid var(--line);margin:40px 0 8px}
@@ -426,9 +431,25 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"+";color:var(--ink);font-family:Oswald,sans-serif;display:inline-block;width:1.2em}
 details[open] summary::before{content:"–"}
 details p{margin:.6em 0 0 1.2em;color:#cfcfcf}
-.cta{display:inline-block;margin-top:22px;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;
+.cta{display:inline-block;margin:22px 12px 0 0;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;
   letter-spacing:.18em;font-size:13px;text-decoration:none;background:var(--ink);color:#fff;padding:13px 22px}
 .cta:hover{background:#ff2a2b;color:#fff}
+.cta.ghost{background:transparent;border:1px solid #3a3a3a}
+.cta.ghost:hover{border-color:var(--ink);color:#fff}
+figure{margin:32px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#0a0a0a}
+figcaption{color:var(--dim);font-size:13.5px;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;list-style:none;padding:0;margin:8px 0 0}
+.cards li{margin:0;border:1px solid var(--line);background:#050505}
+.cards a{display:block;height:100%;text-decoration:none;color:inherit;padding-bottom:14px}
+.cards a:hover h3{color:var(--ink)}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#0a0a0a}
+.cards h3{font-size:17px;margin:12px 14px 2px}
+.cards p{margin:0 14px;color:var(--dim);font-size:14.5px;line-height:1.5}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);margin-top:56px;padding-top:18px}
+.pager a{text-decoration:none;max-width:48%}
+.pager small{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--dim)}
+.pager .next{text-align:right;margin-left:auto}
 footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;color:var(--dim);font-size:14px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -438,7 +459,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;colo
 <header>
   <a class="brand" href="/" aria-label="Barath Chander E — portfolio home">BARATH</a>
   <nav aria-label="Main">
-    <a href="/">Portfolio</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="/">Portfolio</a><a href="/projects/">Projects</a><a href="/about/" aria-current="page">About</a>
   </nav>
 </header>
 
@@ -447,7 +468,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;colo
   <p class="label">AI Engineer · Bengaluru, India</p>
   <h1>Barath Chander&nbsp;E</h1>
   <p class="lead">Barath Chander E is an AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions. Barath works as an Artificial Intelligence and Machine Learning Developer at Hodos360. Originally from Tiruppur, Tamil Nadu, India, he is based in Bengaluru, Karnataka, India, and holds a BE in Computer Science and Design (2025) from Erode Sengunthar Engineering College, Perundurai. He has completed 10 Anthropic certifications covering the Claude API, Model Context Protocol, agent skills, subagents and AI fluency.</p>
-  <a class="cta" href="/">Watch the cinematic portfolio</a>
+  <a class="cta" href="/">Watch the cinematic portfolio</a><a class="cta ghost" href="/projects/">See all projects</a>
 </div>
 
 <dl class="facts">
@@ -495,79 +516,88 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;colo
 <section aria-labelledby="projects" id="projects">
   <h2>Projects</h2>
   <article class="proj" id="project-p01_timeless">
-    <h3>BGV Report Studio</h3>
+    <h3><a href="/projects/bgv-report-studio/">BGV Report Studio</a></h3>
     <p class="meta">Verified In Minutes · React, TypeScript, Vite, React-PDF, Supabase, Vercel</p>
     <p>Employee background-verification reports, generated as branded PDFs. A web app that turns a verification case into a finished, print-ready A4 report: candidate details, every check with its proof images, and an executive summary. Reports are saved to the cloud, and an admin area lets the team search, edit and reprint them.</p>
+    <p class="links"><a href="/projects/bgv-report-studio/">Project page</a></p>
   </article>
   <article class="proj" id="project-p02_game">
-    <h3>Refix Systems</h3>
+    <h3><a href="/projects/refix-systems/">Refix Systems</a></h3>
     <p class="meta">Laptops Made New Again · Next.js, TypeScript, Tailwind, Supabase, Razorpay, Resend</p>
     <p>Certified refurbished laptops, sold and serviced online. A full e-commerce store for a Hyderabad refurbished-laptop business: catalogue, cart, online payments, accounts and order history, plus repair, AMC and upgrade service pages and an admin panel to run it all.</p>
-    <p class="links"><a href="https://refixsystem.com" rel="noopener">Live: refixsystem.com</a></p>
+    <p class="links"><a href="/projects/refix-systems/">Project page</a><a href="https://refixsystem.com" rel="noopener">Live: refixsystem.com</a></p>
   </article>
   <article class="proj" id="project-p03_build">
-    <h3>RK Advertising Agency</h3>
+    <h3><a href="/projects/rk-advertising-agency/">RK Advertising Agency</a></h3>
     <p class="meta">Make Brands Visible · React, TypeScript, Vite, Tailwind, React Router</p>
     <p>An 18-page website for a digital marketing &amp; advertising agency. A fast, fully pre-rendered marketing site: home, about, a page for each of the 13 services, contact and privacy, with lead forms wired straight to the agency’s inbox.</p>
+    <p class="links"><a href="/projects/rk-advertising-agency/">Project page</a></p>
   </article>
   <article class="proj" id="project-p04_driven">
-    <h3>Performance-Marketing Portfolio</h3>
+    <h3><a href="/projects/performance-marketing-portfolio/">Performance-Marketing Portfolio</a></h3>
     <p class="meta">Impressions That Count · Next.js, TypeScript, Tailwind, Framer Motion, Recharts, Resend</p>
     <p>A portfolio for a senior performance-marketing specialist. Case studies across YouTube, Display and Google Ads with results charts, a built-in admin editor for updating campaigns, and a contact form with email delivery.</p>
+    <p class="links"><a href="/projects/performance-marketing-portfolio/">Project page</a></p>
   </article>
   <article class="proj" id="project-p05_ideas">
-    <h3>AI Media Generation</h3>
+    <h3><a href="/projects/ai-media-generation/">AI Media Generation</a></h3>
     <p class="meta">Ideas Into Reality · Generative AI, Python, Automation</p>
     <p>Images, ad creatives and short videos, generated with AI. A production pipeline that turns a brief into on-brand images, ad variations and short-form video using generative models, with review and export built in.</p>
+    <p class="links"><a href="/projects/ai-media-generation/">Project page</a></p>
   </article>
   <article class="proj" id="project-p06_sound">
-    <h3>VidSearch</h3>
+    <h3><a href="/projects/vidsearch/">VidSearch</a></h3>
     <p class="meta">Search Every Video · JavaScript, Node.js, yt-dlp</p>
     <p>Search YouTube &amp; Instagram, pull comments, download media. A lightweight tool that searches YouTube and Instagram, gathers the comments on any video, and downloads media through a small Node service wrapped around yt-dlp.</p>
-    <p class="links"><a href="https://github.com/Barathchander88/VidSearch" rel="noopener">Source on GitHub</a></p>
+    <p class="links"><a href="/projects/vidsearch/">Project page</a><a href="https://github.com/Barathchander88/VidSearch" rel="noopener">Source on GitHub</a></p>
   </article>
   <article class="proj" id="project-p07_food">
-    <h3>Jewel Bill Vault</h3>
+    <h3><a href="/projects/jewel-bill-vault/">Jewel Bill Vault</a></h3>
     <p class="meta">Billing That Shines · React, TypeScript, Vite, shadcn/ui, Supabase, Recharts</p>
     <p>Billing and inventory for a jewellery shop. Generates and prints bills, tracks stock with out-of-stock alerts, and produces weekly, monthly and yearly collection statements with a payment-method breakdown.</p>
-    <p class="links"><a href="https://jewel-dusky.vercel.app" rel="noopener">Live: jewel-dusky.vercel.app</a></p>
+    <p class="links"><a href="/projects/jewel-bill-vault/">Project page</a><a href="https://jewel-dusky.vercel.app" rel="noopener">Live: jewel-dusky.vercel.app</a></p>
   </article>
   <article class="proj" id="project-p08_travel">
-    <h3>Social Media Generation</h3>
+    <h3><a href="/projects/social-media-generation/">Social Media Generation</a></h3>
     <p class="meta">Posts On Autopilot · Generative AI, Automation, APIs</p>
     <p>Posts written, designed and scheduled by AI. An AI pipeline that drafts captions, generates matching visuals and queues posts across social platforms, so a content calendar runs on autopilot.</p>
+    <p class="links"><a href="/projects/social-media-generation/">Project page</a></p>
   </article>
   <article class="proj" id="project-p09_space">
-    <h3>Laaraa Sourcing India</h3>
+    <h3><a href="/projects/laaraa-sourcing-india/">Laaraa Sourcing India</a></h3>
     <p class="meta">Sourcing Made Simple · HTML, CSS, JavaScript</p>
     <p>Website for an apparel sourcing company. A hand-built site presenting the company’s products, sourcing services and quality inspection process, with a contact path for international buyers.</p>
-    <p class="links"><a href="https://laaraasourcingindia.vercel.app" rel="noopener">Live: laaraasourcingindia.vercel.app</a><a href="https://github.com/Barathchander88/laaraasourcingindia" rel="noopener">Source on GitHub</a></p>
+    <p class="links"><a href="/projects/laaraa-sourcing-india/">Project page</a><a href="https://laaraasourcingindia.vercel.app" rel="noopener">Live: laaraasourcingindia.vercel.app</a><a href="https://github.com/Barathchander88/laaraasourcingindia" rel="noopener">Source on GitHub</a></p>
   </article>
   <article class="proj" id="project-p10_play">
-    <h3>LinkedIn AI Image Generator</h3>
+    <h3><a href="/projects/linkedin-ai-image-generator/">LinkedIn AI Image Generator</a></h3>
     <p class="meta">Creativity Meets AI · Generative AI, Python</p>
     <p>On-brand LinkedIn visuals from a single prompt. Turns a post idea into ready-to-publish LinkedIn imagery in a consistent visual style, so personal and company pages can post more without a designer.</p>
+    <p class="links"><a href="/projects/linkedin-ai-image-generator/">Project page</a></p>
   </article>
   <article class="proj" id="project-p11_cleaner">
-    <h3>LifeOps</h3>
+    <h3><a href="/projects/lifeops/">LifeOps</a></h3>
     <p class="meta">Spend With Clarity · Next.js, TypeScript, Supabase, Claude API, Vitest</p>
     <p>An AI assistant that tells you what you can safely spend. Turns income, expenses, subscriptions and goals into one clear answer: what is safe to spend right now, and can I afford this? Built in 12 phases with 160 unit tests.</p>
+    <p class="links"><a href="/projects/lifeops/">Project page</a></p>
   </article>
   <article class="proj" id="project-p12_steps">
-    <h3>FlowMedic</h3>
+    <h3><a href="/projects/flowmedic/">FlowMedic</a></h3>
     <p class="meta">Workflows That Heal · TypeScript, Node.js, SQLite, pnpm monorepo</p>
     <p>AI debugging and safe recovery for API &amp; automation workflows. A self-hosted incident workspace for engineering teams: intake with secret redaction, automatic classification and severity scoring, and a tamper-evident audit trail, building toward AI-suggested, safely-applied fixes.</p>
+    <p class="links"><a href="/projects/flowmedic/">Project page</a></p>
   </article>
   <article class="proj" id="project-p13_learning">
-    <h3>Personal Learning OS</h3>
+    <h3><a href="/projects/personal-learning-os/">Personal Learning OS</a></h3>
     <p class="meta">Learning Mapped · Next.js, TypeScript, React Flow, Supabase, Zustand</p>
     <p>Create, visualise and track your learning roadmaps. Roadmaps as living graphs: plan a skill path, see how topics connect, and track progress node by node. Think roadmap.sh meets Notion and Linear.</p>
-    <p class="links"><a href="https://learning-os-opal.vercel.app" rel="noopener">Live: learning-os-opal.vercel.app</a></p>
+    <p class="links"><a href="/projects/personal-learning-os/">Project page</a><a href="https://learning-os-opal.vercel.app" rel="noopener">Live: learning-os-opal.vercel.app</a></p>
   </article>
   <article class="proj" id="project-p14_aqua">
-    <h3>Nila Aqua Systems</h3>
+    <h3><a href="/projects/nila-aqua-systems/">Nila Aqua Systems</a></h3>
     <p class="meta">Pure Water Online · React, Vite, Tailwind</p>
     <p>Website for a water purifier &amp; filtration company. A clean three-page site for homes, businesses and industry: the treatment process explained stage by stage, every solution laid out, and one-tap WhatsApp enquiries.</p>
+    <p class="links"><a href="/projects/nila-aqua-systems/">Project page</a></p>
   </article>
 </section>
 
@@ -619,7 +649,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;colo
 </main>
 
 <footer>
-  <p>&copy; 2026 Barath Chander E · <a href="/">Cinematic portfolio</a> · <a href="/llms.txt">llms.txt</a> · Updated 2026-12-22</p>
+  <p>&copy; 2026 Barath Chander E · <a href="/">Cinematic portfolio</a> · <a href="/projects/">Projects</a> · <a href="/about/">About</a> · <a href="/llms.txt">llms.txt</a> · Updated 2026-12-22</p>
 </footer>
 </div>
 <script type="module" src="/src/tabfx.js"></script>

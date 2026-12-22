@@ -126,6 +126,54 @@ const first = PERSON.name.split(' ')[0];
 const projId = (p) => `project-${p.id}`;
 const live = projects.filter((p) => p.live);
 
+// ------------------------------------------------- project page helpers --
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1))}…`);
+const PROJECTS_URL = `${SITE}projects/`;
+
+// image sizes, so every <img> carries width/height and nothing shifts on load
+function imageSize(rel) {
+  const b = fs.readFileSync(path.join(ROOT, rel));
+  if (b[0] === 0xff && b[1] === 0xd8) {                         // JPEG: find SOFn
+    for (let i = 2; i < b.length;) {
+      const m = b[i + 1];
+      const len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+        return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      }
+      i += 2 + len;
+    }
+  }
+  if (b.toString('ascii', 8, 12) === 'WEBP') {
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') {
+      const v = b.readUInt32LE(21);
+      return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 };
+    }
+  }
+  throw new Error(`unknown image size: ${rel}`);
+}
+
+const slug = (p) => p.name.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pageUrl = (p) => `${PROJECTS_URL}${slug(p)}/`;
+// sentence-case a label for mid-sentence use, leaving acronyms (AI, UX) alone
+const lower = (s) => s.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
+const fact = (p, k) => ((p.facts || []).find(([key]) => key === k) || [])[1];
+const images = (p) => {
+  const list = (p.shots && p.shots.length) ? p.shots : [`public/projects/${p.id}.webp`];
+  return list.map((src) => ({ src: `/${src}`, abs: `${SITE}${src}`, ...imageSize(src) }));
+};
+{
+  const seen = new Set();
+  for (const p of projects) {
+    if (seen.has(slug(p))) throw new Error(`duplicate project slug ${slug(p)}`);
+    seen.add(slug(p));
+  }
+}
+
+
 // Answer-first Q&A: the questions people (and AI answer engines) ask about a
 // person, each answered in one or two self-contained sentences built from the
 // facts above, so an answer can be quoted on its own without the page around it.
@@ -262,8 +310,9 @@ const graph = [
         creator: { '@id': personId },
         keywords: (p.stack || []).join(', '),
       };
-      if (p.live || p.repo) work.url = p.live || p.repo;
-      if (p.live && p.repo) work.sameAs = p.repo;
+      work.url = pageUrl(p);
+      const same = [p.live, p.repo].filter(Boolean);
+      if (same.length) work.sameAs = same;
       if (p.shots && p.shots.length) work.image = `${SITE}${p.shots[0]}`;
       return { '@type': 'ListItem', position: i + 1, item: work };
     }),
@@ -274,7 +323,7 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
 // --------------------------------------------------- crawler-visible text --
 const projectHtml = projects.map((p) => {
-  const links = [];
+  const links = [`<a tabindex="-1" href="${esc(pageUrl(p))}">Project page: ${esc(p.name)}</a>`];
   if (p.live) links.push(`<a tabindex="-1" href="${esc(p.live)}">Live site: ${esc(p.live.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`);
   if (p.repo) links.push(`<a tabindex="-1" href="${esc(p.repo)}">Source code on GitHub</a>`);
   return `      <article id="${projId(p)}">
@@ -336,6 +385,22 @@ function inject(src, name, body) {
 }
 html = inject(html, 'jsonld', `<script type="application/ld+json">\n${jsonld}\n</script>`);
 html = inject(html, 'content', `  ${content}\n  `);
+
+// ------------------------------------------------------ module preloading --
+// main.js imports every scene statically, so nothing runs until the whole
+// graph has arrived; without hints the browser finds it one level at a time
+// (three round trips deep). Listing every module up front fetches it in one.
+const modules = [];
+(function walk(rel) {
+  if (modules.includes(rel)) return;
+  modules.push(rel);
+  const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  for (const m of src.matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    walk(path.posix.join(path.posix.dirname(rel), m[1]));
+  }
+})('src/main.js');
+html = inject(html, 'modulepreload', modules.slice(1)
+  .map((m) => `<link rel="modulepreload" href="${m}">`).join('\n'));
 fs.writeFileSync(INDEX, html);
 
 // ------------------------------------------------- sitemap, robots, llms --
@@ -353,6 +418,17 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="
     <loc>${ABOUT}</loc>
     <lastmod>${today}</lastmod>
   </url>
+  <url>
+    <loc>${PROJECTS_URL}</loc>
+    <lastmod>${today}</lastmod>
+  </url>
+${projects.map((p) => `  <url>
+    <loc>${pageUrl(p)}</loc>
+    <lastmod>${today}</lastmod>
+${images(p).map((m) => `    <image:image>
+      <image:loc>${m.abs}</image:loc>
+    </image:image>`).join('\n')}
+  </url>`).join('\n')}
 </urlset>
 `);
 
@@ -391,6 +467,7 @@ const llms = `# ${PERSON.name}
 
 Portfolio: ${SITE}
 Full profile (plain HTML): ${ABOUT}
+All projects (plain HTML): ${PROJECTS_URL}
 Everything in one file: ${SITE}llms-full.txt
 Contact: ${PERSON.email}
 GitHub: ${PERSON.sameAs[0]}
@@ -419,7 +496,7 @@ ${TOOLS.join(', ')}
 
 ${projects.map((p) => {
   const links = [p.live && `[live](${p.live})`, p.repo && `[source](${p.repo})`].filter(Boolean).join(' · ');
-  return `- **${p.name}**: ${p.line}${links ? ` ${links}` : ''} — ${(p.stack || []).join(', ')}`;
+  return `- **[${p.name}](${pageUrl(p)})**: ${p.line}${links ? ` ${links}` : ''} — ${(p.stack || []).join(', ')}`;
 }).join('\n')}
 
 ## Journey
@@ -442,88 +519,18 @@ ${projects.map((p) => [
   ...(p.facts || []).map(([k, v]) => `- ${k}: ${v}`),
   p.live && `- Live: ${p.live}`,
   p.repo && `- Source: ${p.repo}`,
-  `- On the portfolio: ${SITE}#${projId(p)}`,
+  `- Project page: ${pageUrl(p)}`,
 ].filter(Boolean).join('\n')).join('\n\n')}
 `);
 fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFull);
 
-// ------------------------------------------------------------ /about/ page --
-// A plain, fast, fully visible profile page built from the same facts. The
-// film at / is for people; this page is what search engines and AI answer
-// engines can read and quote. Same fonts and colours as the site.
-const aboutGraph = [
-  {
-    '@type': 'AboutPage',
-    '@id': `${ABOUT}#page`,
-    url: ABOUT,
-    name: `About ${PERSON.name} — ${PERSON.jobTitle}`,
-    description: bio,
-    inLanguage: 'en',
-    isPartOf: { '@id': `${SITE}#website` },
-    mainEntity: { '@id': personId },
-    about: { '@id': personId },
-    dateModified: now,
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Portfolio', item: SITE },
-        { '@type': 'ListItem', position: 2, name: 'About', item: ABOUT },
-      ],
-    },
-  },
-  { ...graph.find((n) => n['@type'] === 'WebSite') },
-  { ...graph.find((n) => n['@type'] === 'Person'), mainEntityOfPage: { '@id': `${ABOUT}#page` } },
-  {
-    '@type': 'FAQPage',
-    '@id': `${ABOUT}#faq`,
-    isPartOf: { '@id': `${ABOUT}#page` },
-    mainEntity: FAQ.map(([q, a]) => ({
-      '@type': 'Question',
-      name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
-    })),
-  },
-];
-delete aboutGraph[2].subjectOf;
-const aboutLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': aboutGraph }, null, 2)
-  .replace(/</g, '\\u003c');
+// ------------------------------------------------- shared static-page kit --
+// /about/, /projects/ and every project page are plain, fast, fully visible
+// HTML built from the same facts as the film. The film at / is for people;
+// these pages are what search engines and AI answer engines read and quote.
+// Same fonts and colours as the site.
 
-const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
-const aboutTitle = `About ${PERSON.name} — AI Engineer in ${PERSON.based.city}`;
-const aboutDesc = `${PERSON.name}: ${cur.role} at ${cur.org}, ${PERSON.based.city}. `
-  + `Experience, education, ${certs.items.length} ${certs.issuer} certifications and ${projects.length} projects.`;
-
-const aboutHtml = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(aboutTitle)}</title>
-<meta name="description" content="${esc(aboutDesc)}">
-<link rel="canonical" href="${ABOUT}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="${esc(PERSON.name)}">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/public/icons/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="text/markdown" href="/llms.txt" title="Profile for LLMs">
-<meta property="og:type" content="profile">
-<meta property="og:site_name" content="${esc(PERSON.name)} — Portfolio">
-<meta property="og:url" content="${ABOUT}">
-<meta property="og:title" content="${esc(aboutTitle)}">
-<meta property="og:description" content="${esc(aboutDesc)}">
-<meta property="og:image" content="${SITE}public/og.jpg">
-<meta property="profile:first_name" content="Barath Chander">
-<meta property="profile:last_name" content="E">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/public/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">
-${aboutLd}
-</script>
-<style>
-@font-face{font-family:Anton;src:url(/public/fonts/anton-400.woff2) format("woff2");font-display:swap}
+const CSS = `@font-face{font-family:Anton;src:url(/public/fonts/anton-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Oswald;font-weight:400;src:url(/public/fonts/oswald-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Oswald;font-weight:500;src:url(/public/fonts/oswald-500.woff2) format("woff2");font-display:swap}
 :root{--ink:#de1b1c;--paper:#ededed;--dim:#8a8a8a;--line:#1f1f1f}
@@ -538,13 +545,18 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{max-width:800px;margin:0 auto;padding:0 22px}
 header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
 .brand{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.04em;color:var(--ink);text-decoration:none}
-.label,nav a{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:12.5px}
-nav a{text-decoration:none;color:var(--dim);margin-left:22px}
-nav a:hover{color:#fff}
+.label,nav a,.crumbs{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:12.5px}
+header nav a{text-decoration:none;color:var(--dim);margin-left:22px}
+header nav a:hover,header nav a[aria-current]{color:#fff}
+.crumbs{color:var(--dim);margin:8px 0 0;font-size:11.5px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:#fff}
 .hero{padding:clamp(40px,9vw,96px) 0 28px}
+.crumbs+.hero{padding-top:clamp(28px,6vw,64px)}
 .hero .label{color:var(--ink)}
 h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,10.4vw,96px);
   line-height:.92;letter-spacing:.005em;margin:.18em 0 .28em}
+h1.sm{font-size:clamp(38px,7.6vw,72px)}
 .lead{font-size:clamp(18px,2.2vw,21px);color:#cfcfcf;max-width:42em;margin:0}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
   border:1px solid var(--line);margin:40px 0 8px}
@@ -569,28 +581,137 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"+";color:var(--ink);font-family:Oswald,sans-serif;display:inline-block;width:1.2em}
 details[open] summary::before{content:"–"}
 details p{margin:.6em 0 0 1.2em;color:#cfcfcf}
-.cta{display:inline-block;margin-top:22px;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;
+.cta{display:inline-block;margin:22px 12px 0 0;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;
   letter-spacing:.18em;font-size:13px;text-decoration:none;background:var(--ink);color:#fff;padding:13px 22px}
 .cta:hover{background:#ff2a2b;color:#fff}
+.cta.ghost{background:transparent;border:1px solid #3a3a3a}
+.cta.ghost:hover{border-color:var(--ink);color:#fff}
+figure{margin:32px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#0a0a0a}
+figcaption{color:var(--dim);font-size:13.5px;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;list-style:none;padding:0;margin:8px 0 0}
+.cards li{margin:0;border:1px solid var(--line);background:#050505}
+.cards a{display:block;height:100%;text-decoration:none;color:inherit;padding-bottom:14px}
+.cards a:hover h3{color:var(--ink)}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#0a0a0a}
+.cards h3{font-size:17px;margin:12px 14px 2px}
+.cards p{margin:0 14px;color:var(--dim);font-size:14.5px;line-height:1.5}
+.pager{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);margin-top:56px;padding-top:18px}
+.pager a{text-decoration:none;max-width:48%}
+.pager small{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--dim)}
+.pager .next{text-align:right;margin-left:auto}
 footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;color:var(--dim);font-size:14px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}`;
+
+function pageHead({ title, desc, url, image = `${SITE}public/og.jpg`, type = 'website', ld, robots = 'index, follow, max-image-preview:large', preload = '' }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${url ? `<link rel="canonical" href="${url}">\n` : ''}<meta name="robots" content="${robots}">
+<meta name="author" content="${esc(PERSON.name)}">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/public/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Profile for LLMs">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${esc(PERSON.name)} — Portfolio">
+${url ? `<meta property="og:url" content="${url}">\n` : ''}<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${image}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/public/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+${preload}${ld ? `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }, null, 2).replace(/</g, '\\u003c')}\n</script>\n` : ''}<style>
+${CSS}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
+<div class="wrap">`;
+}
+
+function pageTop(current) {
+  const link = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
+  return `<header>
   <a class="brand" href="/" aria-label="${esc(PERSON.name)} — portfolio home">BARATH</a>
   <nav aria-label="Main">
-    <a href="/">Portfolio</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    ${link('/', 'Portfolio', 'home')}${link('/projects/', 'Projects', 'projects')}${link('/about/', 'About', 'about')}
   </nav>
-</header>
+</header>`;
+}
+
+const pageFoot = `<footer>
+  <p>&copy; ${new Date().getFullYear()} ${esc(PERSON.name)} · <a href="/">Cinematic portfolio</a> · <a href="/projects/">Projects</a> · <a href="/about/">About</a> · <a href="/llms.txt">llms.txt</a> · Updated ${today}</p>
+</footer>
+</div>
+<script type="module" src="/src/tabfx.js"></script>
+</body>
+</html>
+`;
+
+const crumbs = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+});
+const crumbNav = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([name, href], i) => (i < items.length - 1
+  ? `<a href="${href}">${esc(name)}</a> / ` : `<span aria-current="page">${esc(name)}</span>`)).join('')}</nav>`;
+
+// the person as seen from a project page: identity only. (Employer details
+// stay on the profile; project pages never name the current employer.)
+const personRef = {
+  '@type': 'Person', '@id': personId, name: PERSON.name, url: SITE, jobTitle: PERSON.jobTitle, sameAs: PERSON.sameAs,
+};
+const website = { ...graph.find((n) => n['@type'] === 'WebSite') };
+
+// ------------------------------------------------------------ /about/ page --
+const aboutGraph = [
+  {
+    '@type': 'AboutPage',
+    '@id': `${ABOUT}#page`,
+    url: ABOUT,
+    name: `About ${PERSON.name} — ${PERSON.jobTitle}`,
+    description: bio,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE}#website` },
+    mainEntity: { '@id': personId },
+    about: { '@id': personId },
+    dateModified: now,
+    breadcrumb: crumbs([['Portfolio', SITE], ['About', ABOUT]]),
+  },
+  website,
+  { ...graph.find((n) => n['@type'] === 'Person'), mainEntityOfPage: { '@id': `${ABOUT}#page` } },
+  {
+    '@type': 'FAQPage',
+    '@id': `${ABOUT}#faq`,
+    isPartOf: { '@id': `${ABOUT}#page` },
+    mainEntity: FAQ.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  },
+];
+delete aboutGraph[2].subjectOf;
+
+const aboutTitle = `About ${PERSON.name} — AI Engineer in ${PERSON.based.city}`;
+const aboutDesc = `${PERSON.name}: ${cur.role} at ${cur.org}, ${PERSON.based.city}. `
+  + `Experience, education, ${certs.items.length} ${certs.issuer} certifications and ${projects.length} projects.`;
+
+const aboutHtml = `${pageHead({
+  title: aboutTitle, desc: aboutDesc, url: ABOUT, type: 'profile', ld: aboutGraph,
+}).replace('<meta name="twitter:card"', '<meta property="profile:first_name" content="Barath Chander">\n<meta property="profile:last_name" content="E">\n<meta name="twitter:card"')}
+${pageTop('about')}
 
 <main>
 <div class="hero">
   <p class="label">${esc(PERSON.jobTitle)} · ${esc(PERSON.based.city)}, ${esc(PERSON.based.countryName)}</p>
   <h1>${esc(PERSON.name).replace(/ (\S+)$/, '&nbsp;$1')}</h1>
   <p class="lead">${esc(bio)}</p>
-  <a class="cta" href="/">Watch the cinematic portfolio</a>
+  <a class="cta" href="/">Watch the cinematic portfolio</a><a class="cta ghost" href="/projects/">See all projects</a>
 </div>
 
 <dl class="facts">
@@ -627,13 +748,15 @@ ${certs.items.map((c) => `    <li><a href="${esc(c.url)}" rel="noopener">${esc(c
   <h2>Projects</h2>
 ${projects.map((p) => {
   const links = [
+    `<a href="/projects/${slug(p)}/">Project page</a>`,
     p.live && `<a href="${esc(p.live)}" rel="noopener">Live: ${esc(host(p.live))}</a>`,
     p.repo && `<a href="${esc(p.repo)}" rel="noopener">Source on GitHub</a>`,
   ].filter(Boolean).join('');
   return `  <article class="proj" id="${projId(p)}">
-    <h3>${esc(p.name)}</h3>
+    <h3><a href="/projects/${slug(p)}/">${esc(p.name)}</a></h3>
     <p class="meta">${esc(p.title)} · ${esc((p.stack || []).join(', '))}</p>
-    <p>${esc(`${p.line} ${p.desc}`.trim())}</p>${links ? `\n    <p class="links">${links}</p>` : ''}
+    <p>${esc(`${p.line} ${p.desc}`.trim())}</p>
+    <p class="links">${links}</p>
   </article>`;
 }).join('\n')}
 </section>
@@ -659,15 +782,203 @@ ${FAQ.map(([q, a], i) => `  <details${i < 2 ? ' open' : ''}><summary>${esc(q)}</
 </section>
 </main>
 
-<footer>
-  <p>&copy; ${new Date().getFullYear()} ${esc(PERSON.name)} · <a href="/">Cinematic portfolio</a> · <a href="/llms.txt">llms.txt</a> · Updated ${today}</p>
-</footer>
-</div>
-<script type="module" src="/src/tabfx.js"></script>
-</body>
-</html>
-`;
+${pageFoot}`;
 fs.mkdirSync(path.join(ROOT, 'about'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'about', 'index.html'), aboutHtml);
 
-console.log(`seo: ${projects.length} projects, ${TOOLS.length} tools, ${YEARS.length} years -> index.html, about/, sitemap.xml, robots.txt, llms.txt, llms-full.txt (${SITE})`);
+// ------------------------------------------------------ /projects/ index --
+const projectsTitle = `Projects by ${PERSON.name} — AI Tools, Web Apps & Automation`;
+const projectsDesc = `${projects.length} projects by ${PERSON.name}, AI engineer in ${PERSON.based.city}: `
+  + `AI tools, client websites, web apps and automation, ${live.length} of them live.`;
+const card = (p, eager) => {
+  const im = images(p)[0];
+  return `  <li><a href="/projects/${slug(p)}/">
+    <img src="${im.src}" width="${im.w}" height="${im.h}" alt="${esc(p.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.line)}</p>
+  </a></li>`;
+};
+const projectsHtml = `${pageHead({
+  title: projectsTitle,
+  desc: projectsDesc,
+  url: PROJECTS_URL,
+  ld: [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${PROJECTS_URL}#page`,
+      url: PROJECTS_URL,
+      name: projectsTitle,
+      description: projectsDesc,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${SITE}#website` },
+      about: { '@id': personId },
+      dateModified: now,
+      breadcrumb: crumbs([['Portfolio', SITE], ['Projects', PROJECTS_URL]]),
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: projects.length,
+        itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: pageUrl(p), name: p.name })),
+      },
+    },
+    website,
+    personRef,
+  ],
+})}
+${pageTop('projects')}
+${crumbNav([['Portfolio', '/'], ['Projects']])}
+
+<main>
+<div class="hero">
+  <p class="label">${projects.length} projects · ${live.length} live</p>
+  <h1>Projects</h1>
+  <p class="lead">AI tools, client websites, web apps and automation, designed and built by
+    <a href="/about/">${esc(PERSON.name)}</a>, an AI engineer in ${esc(where(PERSON.based))}.</p>
+</div>
+
+<ul class="cards">
+${projects.map((p, i) => card(p, i < 2)).join('\n')}
+</ul>
+</main>
+
+${pageFoot}`;
+fs.mkdirSync(path.join(ROOT, 'projects'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'projects', 'index.html'), projectsHtml);
+
+// ---------------------------------------------------------- project pages --
+projects.forEach((p, i) => {
+  const url = pageUrl(p);
+  const ims = images(p);
+  const role = fact(p, 'Role');
+  const status = fact(p, 'Status');
+  const title = `${p.name} — Project by ${PERSON.name}`;
+  const desc = clip(`${p.line} ${p.desc}`.trim(), 158);
+  const prev = projects[(i - 1 + projects.length) % projects.length];
+  const next = projects[(i + 1) % projects.length];
+  const work = {
+    '@type': 'CreativeWork',
+    '@id': `${SITE}#${projId(p)}`,
+    name: p.name,
+    headline: p.title,
+    description: `${p.line} ${p.desc}`.trim(),
+    url,
+    mainEntityOfPage: { '@id': `${url}#page` },
+    creator: { '@id': personId },
+    keywords: (p.stack || []).join(', '),
+    image: ims.map((m) => m.abs),
+    inLanguage: 'en',
+  };
+  const same = [p.live, p.repo].filter(Boolean);
+  if (same.length) work.sameAs = same;
+  if (status) work.creativeWorkStatus = status;
+
+  const html = `${pageHead({
+    title,
+    desc,
+    url,
+    image: ims[0].abs.endsWith('.jpg') ? ims[0].abs : `${SITE}public/og.jpg`,
+    type: 'article',
+    preload: `<link rel="preload" href="${ims[0].src}" as="image" fetchpriority="high">\n`,
+    ld: [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#page`,
+        url,
+        name: title,
+        description: desc,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${SITE}#website` },
+        about: { '@id': work['@id'] },
+        mainEntity: { '@id': work['@id'] },
+        primaryImageOfPage: ims[0].abs,
+        dateModified: now,
+        breadcrumb: crumbs([['Portfolio', SITE], ['Projects', PROJECTS_URL], [p.name, url]]),
+      },
+      work,
+      website,
+      personRef,
+    ],
+  })}
+${pageTop('projects')}
+${crumbNav([['Portfolio', '/'], ['Projects', '/projects/'], [p.name]])}
+
+<main>
+<article>
+<div class="hero">
+  <p class="label">${esc(p.title)}</p>
+  <h1 class="sm">${esc(p.name)}</h1>
+  <p class="lead">${esc(p.line)} Designed and built by <a href="/about/">${esc(PERSON.name)}</a>${role ? ` (${esc(lower(role))})` : ''}.</p>
+  ${[
+    p.live && `<a class="cta" href="${esc(p.live)}" rel="noopener">Visit ${esc(host(p.live))}</a>`,
+    p.repo && `<a class="cta${p.live ? ' ghost' : ''}" href="${esc(p.repo)}" rel="noopener">Source on GitHub</a>`,
+  ].filter(Boolean).join('') || (p.note ? `<p class="meta">${esc(p.note)}</p>` : '')}
+</div>
+
+<figure>
+  <img src="${ims[0].src}" width="${ims[0].w}" height="${ims[0].h}" alt="${esc(p.name)} — ${ims.length > 1 || p.shots?.length ? 'screenshot' : 'project artwork'}" fetchpriority="high" decoding="async">
+</figure>
+
+<dl class="facts">
+${(p.facts || []).map(([k, v]) => `  <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
+  <div><dt>Built with</dt><dd>${esc((p.stack || []).join(', '))}</dd></div>
+</dl>
+
+<section aria-labelledby="what">
+  <h2 id="what">About the project</h2>
+  <p>${esc(p.desc)}</p>
+${ims.slice(1).map((m, k) => `  <figure><img src="${m.src}" width="${m.w}" height="${m.h}" alt="${esc(p.name)} — screenshot ${k + 2}" loading="lazy" decoding="async"></figure>`).join('\n')}
+</section>
+
+<section aria-labelledby="stack">
+  <h2 id="stack">Built with</h2>
+  <ul class="tags">
+${(p.stack || []).map((t) => `    <li>${esc(t)}</li>`).join('\n')}
+  </ul>
+</section>
+
+<section aria-labelledby="who">
+  <h2 id="who">Who built ${esc(p.name)}?</h2>
+  <p>${esc(p.name)} was designed and built by ${esc(PERSON.name)}, an AI engineer based in
+    ${esc(where(PERSON.based))}${role ? `. Role: ${esc(lower(role))}` : ''}.
+    It is one of ${projects.length} projects in his portfolio.</p>
+  <p><a href="/about/">About ${esc(PERSON.name)}</a> · <a href="/projects/">All projects</a> · <a href="/">The cinematic portfolio</a></p>
+</section>
+</article>
+
+<nav class="pager" aria-label="More projects">
+  <a class="prev" href="/projects/${slug(prev)}/" rel="prev"><small>Previous</small>${esc(prev.name)}</a>
+  <a class="next" href="/projects/${slug(next)}/" rel="next"><small>Next</small>${esc(next.name)}</a>
+</nav>
+</main>
+
+${pageFoot}`;
+  fs.mkdirSync(path.join(ROOT, 'projects', slug(p)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'projects', slug(p), 'index.html'), html);
+});
+
+// ------------------------------------------------------------------- 404 --
+fs.writeFileSync(path.join(ROOT, '404.html'), `${pageHead({
+  title: `Not found — ${PERSON.name}`,
+  desc: `This page is not part of the portfolio of ${PERSON.name}.`,
+  robots: 'noindex, follow',
+})}
+${pageTop('')}
+
+<main>
+<div class="hero">
+  <p class="label">404 · cut from the film</p>
+  <h1 class="sm">This scene doesn’t exist</h1>
+  <p class="lead">The page you were looking for isn’t here. Try one of these instead.</p>
+  <a class="cta" href="/">Watch the portfolio</a><a class="cta ghost" href="/projects/">See all projects</a>
+</div>
+
+<section aria-labelledby="more">
+  <h2 id="more">Projects</h2>
+  <ul class="cards">
+${projects.slice(0, 6).map((p) => card(p, false)).join('\n')}
+  </ul>
+</section>
+</main>
+
+${pageFoot}`);
+
+console.log(`seo: ${projects.length} projects, ${TOOLS.length} tools -> index.html, about/, projects/ (+${projects.length} pages), 404.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt (${SITE})`);

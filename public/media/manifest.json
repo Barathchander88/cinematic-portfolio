@@ -8,6 +8,7 @@
       "mp4": "hero.mp4",
       "webm": "hero.webm",
       "poster": "hero.jpg",
+      "phone": { "mp4": "hero-m.mp4", "webm": "hero-m.webm" },
       "packed": "side-by-side: colour | matte",
       "track": [
         [

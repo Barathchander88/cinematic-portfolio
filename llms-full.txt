@@ -4,6 +4,7 @@
 
 Portfolio: https://barathchander.is-a.dev/
 Full profile (plain HTML): https://barathchander.is-a.dev/about/
+All projects (plain HTML): https://barathchander.is-a.dev/projects/
 Everything in one file: https://barathchander.is-a.dev/llms-full.txt
 Contact: barathchander88@gmail.com
 GitHub: https://github.com/Barathchander88
@@ -53,7 +54,7 @@ Employee background-verification reports, generated as branded PDFs. A web app t
 - Built with: React, TypeScript, Vite, React-PDF, Supabase, Vercel
 - Role: Design & full-stack build
 - Type: Internal tool for a verification firm
-- On the portfolio: https://barathchander.is-a.dev/#project-p01_timeless
+- Project page: https://barathchander.is-a.dev/projects/bgv-report-studio/
 
 ### Refix Systems — Laptops Made New Again
 Certified refurbished laptops, sold and serviced online. A full e-commerce store for a Hyderabad refurbished-laptop business: catalogue, cart, online payments, accounts and order history, plus repair, AMC and upgrade service pages and an admin panel to run it all.
@@ -61,34 +62,34 @@ Certified refurbished laptops, sold and serviced online. A full e-commerce store
 - Role: Design & full-stack build
 - Status: Live
 - Live: https://refixsystem.com
-- On the portfolio: https://barathchander.is-a.dev/#project-p02_game
+- Project page: https://barathchander.is-a.dev/projects/refix-systems/
 
 ### RK Advertising Agency — Make Brands Visible
 An 18-page website for a digital marketing & advertising agency. A fast, fully pre-rendered marketing site: home, about, a page for each of the 13 services, contact and privacy, with lead forms wired straight to the agency’s inbox.
 - Built with: React, TypeScript, Vite, Tailwind, React Router
 - Role: Design & build
 - Pages: 18
-- On the portfolio: https://barathchander.is-a.dev/#project-p03_build
+- Project page: https://barathchander.is-a.dev/projects/rk-advertising-agency/
 
 ### Performance-Marketing Portfolio — Impressions That Count
 A portfolio for a senior performance-marketing specialist. Case studies across YouTube, Display and Google Ads with results charts, a built-in admin editor for updating campaigns, and a contact form with email delivery.
 - Built with: Next.js, TypeScript, Tailwind, Framer Motion, Recharts, Resend
 - Role: Design & full-stack build
 - Type: Client portfolio
-- On the portfolio: https://barathchander.is-a.dev/#project-p04_driven
+- Project page: https://barathchander.is-a.dev/projects/performance-marketing-portfolio/
 
 ### AI Media Generation — Ideas Into Reality
 Images, ad creatives and short videos, generated with AI. A production pipeline that turns a brief into on-brand images, ad variations and short-form video using generative models, with review and export built in.
 - Built with: Generative AI, Python, Automation
 - Role: AI engineering
-- On the portfolio: https://barathchander.is-a.dev/#project-p05_ideas
+- Project page: https://barathchander.is-a.dev/projects/ai-media-generation/
 
 ### VidSearch — Search Every Video
 Search YouTube & Instagram, pull comments, download media. A lightweight tool that searches YouTube and Instagram, gathers the comments on any video, and downloads media through a small Node service wrapped around yt-dlp.
 - Built with: JavaScript, Node.js, yt-dlp
 - Role: Solo build
 - Source: https://github.com/Barathchander88/VidSearch
-- On the portfolio: https://barathchander.is-a.dev/#project-p06_sound
+- Project page: https://barathchander.is-a.dev/projects/vidsearch/
 
 ### Jewel Bill Vault — Billing That Shines
 Billing and inventory for a jewellery shop. Generates and prints bills, tracks stock with out-of-stock alerts, and produces weekly, monthly and yearly collection statements with a payment-method breakdown.
@@ -96,13 +97,13 @@ Billing and inventory for a jewellery shop. Generates and prints bills, tracks s
 - Role: Full-stack build
 - Status: Live
 - Live: https://jewel-dusky.vercel.app
-- On the portfolio: https://barathchander.is-a.dev/#project-p07_food
+- Project page: https://barathchander.is-a.dev/projects/jewel-bill-vault/
 
 ### Social Media Generation — Posts On Autopilot
 Posts written, designed and scheduled by AI. An AI pipeline that drafts captions, generates matching visuals and queues posts across social platforms, so a content calendar runs on autopilot.
 - Built with: Generative AI, Automation, APIs
 - Role: AI engineering
-- On the portfolio: https://barathchander.is-a.dev/#project-p08_travel
+- Project page: https://barathchander.is-a.dev/projects/social-media-generation/
 
 ### Laaraa Sourcing India — Sourcing Made Simple
 Website for an apparel sourcing company. A hand-built site presenting the company’s products, sourcing services and quality inspection process, with a contact path for international buyers.
@@ -111,27 +112,27 @@ Website for an apparel sourcing company. A hand-built site presenting the compan
 - Status: Live
 - Live: https://laaraasourcingindia.vercel.app
 - Source: https://github.com/Barathchander88/laaraasourcingindia
-- On the portfolio: https://barathchander.is-a.dev/#project-p09_space
+- Project page: https://barathchander.is-a.dev/projects/laaraa-sourcing-india/
 
 ### LinkedIn AI Image Generator — Creativity Meets AI
 On-brand LinkedIn visuals from a single prompt. Turns a post idea into ready-to-publish LinkedIn imagery in a consistent visual style, so personal and company pages can post more without a designer.
 - Built with: Generative AI, Python
 - Role: AI engineering
-- On the portfolio: https://barathchander.is-a.dev/#project-p10_play
+- Project page: https://barathchander.is-a.dev/projects/linkedin-ai-image-generator/
 
 ### LifeOps — Spend With Clarity
 An AI assistant that tells you what you can safely spend. Turns income, expenses, subscriptions and goals into one clear answer: what is safe to spend right now, and can I afford this? Built in 12 phases with 160 unit tests.
 - Built with: Next.js, TypeScript, Supabase, Claude API, Vitest
 - Role: Product, design & build
 - Status: In private beta
-- On the portfolio: https://barathchander.is-a.dev/#project-p11_cleaner
+- Project page: https://barathchander.is-a.dev/projects/lifeops/
 
 ### FlowMedic — Workflows That Heal
 AI debugging and safe recovery for API & automation workflows. A self-hosted incident workspace for engineering teams: intake with secret redaction, automatic classification and severity scoring, and a tamper-evident audit trail, building toward AI-suggested, safely-applied fixes.
 - Built with: TypeScript, Node.js, SQLite, pnpm monorepo
 - Role: Architecture & build
 - Status: In development
-- On the portfolio: https://barathchander.is-a.dev/#project-p12_steps
+- Project page: https://barathchander.is-a.dev/projects/flowmedic/
 
 ### Personal Learning OS — Learning Mapped
 Create, visualise and track your learning roadmaps. Roadmaps as living graphs: plan a skill path, see how topics connect, and track progress node by node. Think roadmap.sh meets Notion and Linear.
@@ -139,13 +140,13 @@ Create, visualise and track your learning roadmaps. Roadmaps as living graphs: p
 - Role: Product, design & build
 - Status: In development
 - Live: https://learning-os-opal.vercel.app
-- On the portfolio: https://barathchander.is-a.dev/#project-p13_learning
+- Project page: https://barathchander.is-a.dev/projects/personal-learning-os/
 
 ### Nila Aqua Systems — Pure Water Online
 Website for a water purifier & filtration company. A clean three-page site for homes, businesses and industry: the treatment process explained stage by stage, every solution laid out, and one-tap WhatsApp enquiries.
 - Built with: React, Vite, Tailwind
 - Role: Design & build
-- On the portfolio: https://barathchander.is-a.dev/#project-p14_aqua
+- Project page: https://barathchander.is-a.dev/projects/nila-aqua-systems/
 
 ## Journey
 

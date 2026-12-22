@@ -78,7 +78,7 @@ export class Universe {
   async load() {
     const gl = this.gl;
     const [grain, fig] = await Promise.all([
-      loadImage('public/tex/grain.png'),
+      loadImage('public/tex/grain.webp'),
       loadImage('public/tools/figure.png'),
     ]);
     upload(gl, this.tex.grain, grain);
