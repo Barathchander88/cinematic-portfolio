@@ -504,7 +504,10 @@ const aboutHtml = `<!doctype html>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="${esc(PERSON.name)}">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/public/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Profile for LLMs">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="${esc(PERSON.name)} — Portfolio">
@@ -660,6 +663,7 @@ ${FAQ.map(([q, a], i) => `  <details${i < 2 ? ' open' : ''}><summary>${esc(q)}</
   <p>&copy; ${new Date().getFullYear()} ${esc(PERSON.name)} · <a href="/">Cinematic portfolio</a> · <a href="/llms.txt">llms.txt</a> · Updated ${today}</p>
 </footer>
 </div>
+<script type="module" src="/src/tabfx.js"></script>
 </body>
 </html>
 `;
