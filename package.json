@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build_seo.mjs",
+    "admin": "node tools/admin_dev.mjs"
+  }
+}

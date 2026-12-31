@@ -32,6 +32,39 @@ Review helpers (dev only):
 - `window.__tune('wear', 0.5)` live-adjusts letter distressing
   (`wear`, `wearGain`, `wearScale`).
 
+## Content and the admin panel
+
+Everything a visitor reads lives in `content/`:
+
+- `projects.json` — every project, in display order (popup sequence, the More
+  work row, /projects/). Projects whose id has a slot in
+  `src/scene4/layout4.js` get a card in the 3D room (the card art has its
+  title painted in); every other project gets a card in the More work row.
+- `profile.json` — name, summary, links, current job, experience, education,
+  certificates, tools.
+- `timeline.json` — the six stops on the timeline arc.
+
+`node tools/build_seo.mjs` (Vercel runs it on every deploy) turns that into
+`src/data/content.js` for the film, the plain pages, the sitemap and
+llms.txt. Edit the JSON by hand, or sign in at **/admin**: it commits your
+changes to GitHub and Vercel rebuilds the site from that commit.
+
+Admin setup (once, in Vercel → Settings → Environment Variables):
+
+| Variable | What |
+| --- | --- |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | A GitHub OAuth App, callback `https://barathchander.is-a.dev/api/auth/callback`. Sign-in only: no scopes are requested and the token is revoked at once. |
+| `GITHUB_TOKEN` | Fine-grained token, only this repository, Contents: read and write. Used to commit. |
+| `SESSION_SECRET` | `openssl rand -hex 32` |
+| `ADMIN_LOGIN` | Optional, default `Barathchander88`. |
+
+The Vercel project must be connected to the GitHub repo (Settings → Git) so
+that each admin commit deploys. Locally: `npm run admin` (see
+`tools/admin_dev.mjs`).
+
+Not editable from the admin: the hero, universe and room *artwork* (titles
+and tool logos are part of the film), and the number of timeline stops.
+
 ## How the transparent video works (the part people ask about)
 
 The original footage is a person on a white studio backdrop. The white is

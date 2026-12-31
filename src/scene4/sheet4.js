@@ -1,19 +1,45 @@
 // The project sheet: what a card opens into. One dialog, built once, filled
 // per project from projects4.js. Screenshots on the left (or on top, on
 // phones), the story on the right: number, name, what it does, what I did,
-// the stack, and the links. Esc / the close button / the backdrop close it;
-// arrow keys and the footer step through the projects in card order.
-
-import { PROJECTS } from './projects4.js';
+// the stack, the links and, when the project has one, its whole case study.
+// Esc / the close button / the backdrop close it; arrow keys and the footer
+// step through every project in the admin's order (room and "More work").
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// The case study, in the sheet's own type: problem and solution as prose,
+// the pipeline as a numbered rail, then safeguards, verification and lessons.
+// A link to the project's plain page (the shareable, search-indexed copy)
+// closes it.
+function studyHtml(p) {
+  const st = p.study;
+  const sec = (h, body) => (body ? `<section><h4>${esc(h)}</h4>${body}</section>` : '');
+  const ul = (xs) => (xs && xs.length ? `<ul class="pj__checks">${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+  const flow = st.flow && st.flow.length ? `<ol class="pj__flow">${st.flow.map(([step, d, lane]) =>
+    `<li><b>${esc(step)}${lane ? ` <em>${esc(lane)}</em>` : ''}</b>${d ? `<span>${esc(d)}</span>` : ''}</li>`).join('')}</ol>` : '';
+  return sec('The problem', st.problem && `<p>${esc(st.problem)}</p>`)
+    + sec('The solution', st.solution && `<p>${esc(st.solution)}</p>`)
+    + sec('How it works', flow)
+    + sec('Engineering safeguards', ul(st.safeguards))
+    + sec('Verification', ul(st.verified))
+    + sec('Lessons learned', ul(st.lessons))
+    + `<p class="pj__page"><a href="projects/${slug(p.name)}/">Open as a page <span aria-hidden="true">&#8599;</span></a></p>`;
+}
 
 // the project page's address, as tools/build_seo.mjs names it
 const slug = (n) => n.toLowerCase().replace(/&/g, ' and ')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export function initSheet(cardEls, cards) {
+// a project's picture when it has no screenshots: its More-work cover, its
+// room sprite, or the site's share image
+export const artOf = (p) => p.cover || (p.slot ? `public/projects/${p.id}.webp` : 'public/og.jpg');
+
+/**
+ * list: every project, in order. triggers: [element, project id] pairs that
+ * open the sheet on that project.
+ */
+export function initSheet(list, triggers) {
   const root = document.createElement('div');
   root.className = 'pj';
   root.id = 'projectSheet';
@@ -40,6 +66,7 @@ export function initSheet(cardEls, cards) {
         <dl class="pj__facts" id="pjFacts"></dl>
         <ul class="pj__stack" id="pjStack" aria-label="Built with"></ul>
         <p class="pj__links" id="pjLinks"></p>
+        <div class="pj__study" id="pjStudy"></div>
       </div>
       <nav class="pj__nav" aria-label="More projects">
         <button type="button" data-step="-1"><span aria-hidden="true">&larr;</span> Prev</button>
@@ -55,16 +82,14 @@ export function initSheet(cardEls, cards) {
   let opener = null;
 
   function show(i) {
-    const n = cards.length;
+    const n = list.length;
     cur = (i + n) % n;
-    const c = cards[cur];
-    const p = PROJECTS[c.id] || {};
-    const shots = (p.shots && p.shots.length) ? p.shots
-      : [`public/projects/${c.id}.webp`];
+    const p = list[cur];
+    const shots = (p.shots && p.shots.length) ? p.shots : [artOf(p)];
 
     $('pjNum').textContent = String(cur + 1).padStart(2, '0');
     $('pjKicker').textContent = p.name || '';
-    $('pjTitle').textContent = c.title;
+    $('pjTitle').textContent = p.title || p.name;
     $('pjLine').textContent = p.line || '';
     $('pjDesc').textContent = p.desc || '';
     $('pjFacts').innerHTML = (p.facts || [])
@@ -75,14 +100,17 @@ export function initSheet(cardEls, cards) {
     if (p.live) links.push(`<a href="${esc(p.live)}" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>`);
     if (p.repo) links.push(`<a href="${esc(p.repo)}" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">&#8599;</span></a>`);
     if (p.proof) links.push(`<a href="${esc(p.proof.url)}" target="_blank" rel="noopener">${esc(p.proof.label)} <span aria-hidden="true">&#8599;</span></a>`);
-    if (p.study) links.push(`<a href="projects/${slug(p.name)}/">Read the case study <span aria-hidden="true">&rarr;</span></a>`);
+    if (p.study) links.push(`<a href="#pjStudy" data-study>Case study <span aria-hidden="true">&darr;</span></a>`);
     if (!links.length && p.note) links.push(`<span class="pj__note">${esc(p.note)}</span>`);
     $('pjLinks').innerHTML = links.join('');
+    $('pjStudy').innerHTML = p.study ? studyHtml(p) : '';
+    root.querySelector('.pj__text').scrollTop = 0;
     $('pjCount').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    root.setAttribute('aria-label', p.name || p.title || 'Project');
 
     const isCard = !(p.shots && p.shots.length);
     root.classList.toggle('is-cardart', isCard);
-    setShot(shots[0], `${p.name || c.title} — screenshot`);
+    setShot(shots[0], `${p.name || p.title} — ${isCard ? 'project artwork' : 'screenshot'}`);
     const th = $('pjThumbs');
     th.innerHTML = shots.length > 1 ? shots.map((s, k) =>
       `<button type="button" data-shot="${k}" class="${k ? '' : 'is-on'}" aria-label="Screenshot ${k + 1}">`
@@ -124,6 +152,10 @@ export function initSheet(cardEls, cards) {
 
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
+    if (e.target.closest('[data-study]')) {
+      e.preventDefault();
+      $('pjStudy').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     const st = e.target.closest('[data-step]');
     if (st) show(cur + Number(st.dataset.step));
   });
@@ -143,6 +175,9 @@ export function initSheet(cardEls, cards) {
     }
   });
 
-  cardEls.forEach((el, i) => el.addEventListener('click', () => open(i, el)));
+  const at = new Map(list.map((p, i) => [p.id, i]));
+  for (const [el, id] of triggers) {
+    if (at.has(id)) el.addEventListener('click', () => open(at.get(id), el));
+  }
   return { open, close };
 }

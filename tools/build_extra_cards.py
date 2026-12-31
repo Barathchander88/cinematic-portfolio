@@ -204,9 +204,36 @@ def build_hires(name, art_fn, R=3, frame="p13_learning"):
     print("built hires", name, out.shape[1], "x", out.shape[0])
 
 
+def build_cover(name, art_fn, W=1600, H=1000):
+    """A cover for the "More work" row (16:10): the card's art drawn natively
+    on the right of a dark plate, leaving the left for the card's own type."""
+    h = int(H * 0.86)
+    w = int(h * (ART[2] - ART[0]) / (ART[3] - ART[1]))
+    art = art_fn(w, h)
+    img = np.zeros((H, W, 3), np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    img[:] = (11, 9, 10)
+    img += np.float32([10, 8, 26]) * np.exp(-(((xx - W * 0.72) / (W * 0.5)) ** 2
+                                              + ((yy - H * 0.5) / (H * 0.7)) ** 2))[..., None]
+    x0, y0 = int(W * 0.69 - w / 2), (H - h) // 2
+    m = np.zeros((h, w), np.float32)
+    m[int(h * 0.04):-int(h * 0.04), int(w * 0.06):-int(w * 0.06)] = 1
+    m = cv2.GaussianBlur(m, (0, 0), w * 0.05)[..., None]
+    region = img[y0:y0 + h, x0:x0 + w]
+    img[y0:y0 + h, x0:x0 + w] = region * (1 - m) + np.maximum(region, art) * m
+    # a breath of grain: dithers the dark gradient so it does not band
+    img += np.random.default_rng(15).normal(0, 1.6, img.shape).astype(np.float32)
+    out_dir = os.path.join(ROOT, "public", "projects", "covers")
+    os.makedirs(out_dir, exist_ok=True)
+    cv2.imwrite(os.path.join(out_dir, name + ".jpg"), np.clip(img, 0, 255).astype(np.uint8),
+                [cv2.IMWRITE_JPEG_QUALITY, 86, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
+    print("built cover", name)
+
+
 CARDS = {"p13_learning": roadmap, "p14_aqua": water, "p15_news": newsflow}
 HIRES = {"p15_news"}
 for n in sys.argv[1:] or CARDS:
     build(n, CARDS[n])
     if n in HIRES:
         build_hires(n, CARDS[n])
+        build_cover(n, CARDS[n])

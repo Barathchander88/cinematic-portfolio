@@ -1,106 +1,155 @@
-// Search & answer-engine layer for the portfolio.
+// Build step for the portfolio: turns content/*.json into everything the
+// site serves. content/ is the single source of truth - edit it by hand or
+// through the admin panel (/admin), then run:
 //
-// The site is a WebGL film: most of what a visitor reads (project details,
-// the timeline) is drawn on canvas or built by JavaScript, which many crawlers
-// - and almost every AI answer engine - never run. This script writes, from
-// the SAME data the site uses, everything a crawler needs as plain HTML:
+//   node tools/build_seo.mjs        (Vercel runs this on every deploy)
 //
-//   index.html   JSON-LD (ProfilePage + Person + WebSite + project list)
-//                between <!-- seo:jsonld --> markers, and a screen-reader /
-//                crawler summary (about, skills, projects, timeline, contact)
-//                between <!-- seo:content --> markers
-//   sitemap.xml  the one canonical page (+ its share image)
-//   robots.txt   allow everything except build tooling; points at the sitemap
-//   llms.txt     a plain-markdown profile for LLM-based search
+// It writes, from that content:
 //
-// Facts come only from the site itself: src/scene4/projects4.js (projects),
-// src/scene4/layout4.js (card titles), src/scene3/layout3.js (timeline) and
-// the tools list in index.html. Change those, then re-run:
+//   src/data/content.js   the data module the film imports (projects in
+//                         order, the timeline, contact links)
+//   index.html            JSON-LD, the crawler / screen-reader summary, the
+//                         tools list and the closing contact links, each
+//                         between <!-- seo:NAME:start/end --> markers
+//   about/, projects/, projects/<slug>/, 404.html   plain, fast pages for
+//                         people arriving from search and for AI engines
+//   sitemap.xml, robots.txt, llms.txt, llms-full.txt, build.json
 //
-//   node tools/build_seo.mjs
+// The film is a WebGL piece: most of what a visitor reads is drawn on canvas
+// or built by JavaScript, which many crawlers - and almost every AI answer
+// engine - never run. Everything here is generated from the SAME data, so
+// the film and its plain-HTML twin can never disagree.
 //
-// SITE is the canonical address. When barathchander.is-a.dev goes live,
-// change it here and re-run.
+// SITE is the canonical address.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { PROJECTS } from '../src/scene4/projects4.js';
 import { CARDS } from '../src/scene4/layout4.js';
-import { YEARS } from '../src/scene3/layout3.js';
 
 const SITE = 'https://barathchander.is-a.dev/';
-
-const PERSON = {
-  name: 'Barath Chander E',
-  alternateName: ['Barath Chander', 'Barath'],
-  jobTitle: 'AI Engineer',
-  // bio follows the LinkedIn headline: "AI-Engineer | Automation Engineer |
-  // Startup Tech Enthusiast | Rapid Prototyping & Scalable Solutions"
-  summary: 'AI engineer and automation engineer who builds AI-powered products, '
-    + 'workflow automation and full-stack web apps, with a focus on rapid '
-    + 'prototyping and scalable solutions.',
-  email: 'barathchander88@gmail.com',
-  hometown: { city: 'Tiruppur', region: 'Tamil Nadu', country: 'IN', countryName: 'India' },
-  based: { city: 'Bengaluru', region: 'Karnataka', country: 'IN', countryName: 'India' },
-  // Work, education and certifications below are copied from LinkedIn
-  // (linkedin.com/in/barathchander882003), checked 2026-12-13.
-  education: {
-    school: 'Erode Sengunthar Engineering College',
-    place: { city: 'Perundurai', region: 'Tamil Nadu', country: 'IN' },
-    degree: 'Bachelor of Engineering (BE), Computer Science and Design',
-    start: '2021-01', end: '2025-05', label: 'Jan 2021 – May 2025', grade: 'A',
-    year: '2025',
-  },
-  current: { org: 'Hodos360', role: 'Artificial Intelligence and Machine Learning Developer',
-    type: 'Full-time', start: '2025-10', label: 'Oct 2025 – present',
-    where: 'Bengaluru, Karnataka, on-site',
-    skills: ['MERN Stack', 'Python', 'Artificial Intelligence (AI)', 'Machine Learning', 'Vibe coding', 'GHL'] },
-  experience: [
-    { org: 'Zenanvibe', role: 'Project Associate', type: 'Internship',
-      start: '2025-01', end: '2025-09', label: 'Jan 2025 – Sep 2025',
-      where: 'Tirunelveli, Tamil Nadu, remote',
-      skills: ['MERN Stack', 'Python', 'Frontend development'] },
-  ],
-  // LinkedIn "Licenses & certifications": all issued by Anthropic, Jul 2026
-  certifications: {
-    issuer: 'Anthropic', date: '2026-07', label: 'Jul 2026',
-    items: [
-      ['Claude Platform 101', 'fg3rab5zdwdh'],
-      ['Teaching the AI Fluency Framework', 'tb9c976y48jy'],
-      ['Model Context Protocol: Advanced Topics', 'mvdsvrbzmztx'],
-      ['Introduction to Subagents', 'rakvr7g6d2jh'],
-      ['Introduction to Model Context Protocol', 'wycg6wfg9yar'],
-      ['Introduction to Agent Skills', 'd6nc9gveuwgb'],
-      ["Claude with Google Cloud's Vertex AI", '5uzjdkjqfgah'],
-      ['Claude in Amazon Bedrock', 'yt38fffmwatu'],
-      ['Building with the Claude API', 'iofafg5f4soy'],
-      ['AI Fluency for Students', 'rrz5co3h2kfk'],
-    ].map(([name, id]) => ({ name, url: `https://verify.skilljar.com/c/${id}` })),
-  },
-  sameAs: [
-    'https://github.com/Barathchander88',
-    'https://www.linkedin.com/in/barathchander882003',
-    'https://www.instagram.com/offx._bc_/',
-  ],
-};
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const INDEX = path.join(ROOT, 'index.html');
 const now = new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00");
 const today = now.slice(0, 10);
 
+// ---------------------------------------------------------------- content --
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
+const profile = readJson('profile.json');
+const projectsFile = readJson('projects.json');
+const timeline = readJson('timeline.json');
+
+// only http(s) links ever reach a page; anything else is dropped
+const url = (u) => (typeof u === 'string' && /^https?:\/\/[^\s"'<>]+$/i.test(u.trim()) ? u.trim() : '');
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
+const arr = (v) => (Array.isArray(v) ? v : []);
+const strs = (v) => arr(v).map(str).filter(Boolean);
+// a site path for an image that exists in the repo, or ''
+const asset = (v) => {
+  const s = str(v).replace(/^\/+/, '');
+  return s && /^public\/[\w./-]+\.(jpe?g|webp|png)$/i.test(s) && !s.includes('..')
+    && fs.existsSync(path.join(ROOT, s)) ? s : '';
+};
+const loc = (l = {}) => ({ city: str(l.city), region: str(l.region), country: str(l.country), countryName: str(l.countryName) });
+
+const links = profile.links || {};
+const PERSON = {
+  name: str(profile.name),
+  alternateName: strs(profile.alternateName),
+  jobTitle: str(profile.jobTitle),
+  summary: str(profile.summary),
+  email: str(profile.email),
+  hometown: loc(profile.hometown),
+  based: loc(profile.based),
+  education: profile.education || {},
+  current: profile.current || {},
+  experience: arr(profile.experience),
+  certifications: {
+    issuer: str(profile.certifications?.issuer),
+    date: str(profile.certifications?.date),
+    label: str(profile.certifications?.label),
+    items: arr(profile.certifications?.items)
+      .map((c) => ({ name: str(c.name), url: url(c.url) })).filter((c) => c.name),
+  },
+  sameAs: [],
+};
+// every public profile, named; a cleared link simply drops out
+const SOCIAL = [['GitHub', links.github], ['LinkedIn', links.linkedin], ['Instagram', links.instagram],
+  ...arr(links.other).map((o) => [str(o?.label), o?.url])]
+  .map(([label, u]) => [label, url(u)]).filter(([label, u]) => label && u);
+PERSON.sameAs = SOCIAL.map(([, u]) => u);
+const andList = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join(''));
+for (const k of ['name', 'summary', 'email']) if (!PERSON[k]) throw new Error(`content/profile.json: ${k} is required`);
+const TOOLS = strs(profile.tools);
+// the arc has six measured nodes (src/scene3/layout3.js): always six years
+if (arr(timeline.years).length !== 6) throw new Error('content/timeline.json: the timeline needs exactly 6 years');
+const YEARS = arr(timeline.years).map((y) => ({
+  year: Number(y.year), key: str(y.key), lines: strs(y.lines),
+  image: asset(y.image) || (fs.existsSync(path.join(ROOT, `public/years/${y.year}.jpg`)) ? `public/years/${y.year}.jpg` : ''),
+}));
+
+// projects, in the order the admin set; facts and flow steps as pairs, the
+// shape the film and the pages below read
+const slotted = new Set(CARDS.map((c) => c.id));
+const projects = arr(projectsFile.projects).filter((p) => p && !p.hidden && str(p.name)).map((p) => {
+  const o = {
+    id: str(p.id),
+    name: str(p.name),
+    title: str(p.title) || str(p.name),
+    line: str(p.line),
+    desc: str(p.desc),
+    facts: arr(p.facts).map((f) => [str(f.label), str(f.value)]).filter(([k, v]) => k && v),
+    stack: strs(p.stack),
+    shots: arr(p.shots).map(asset).filter(Boolean),
+    slot: slotted.has(str(p.id)),
+  };
+  if (!/^[a-z0-9_-]+$/i.test(o.id)) throw new Error(`content/projects.json: bad id "${o.id}" for ${o.name}`);
+  const cover = asset(p.cover);
+  if (cover) o.cover = cover;
+  if (url(p.live)) o.live = url(p.live);
+  if (url(p.repo)) o.repo = url(p.repo);
+  if (p.proof && url(p.proof.url)) {
+    o.proof = { url: url(p.proof.url), label: str(p.proof.label) || 'View proof' };
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str(p.proof.date))) o.proof.date = str(p.proof.date);
+  }
+  if (str(p.note)) o.note = str(p.note);
+  const st = p.study;
+  if (st && (str(st.problem) || str(st.solution) || arr(st.flow).length)) {
+    o.study = {
+      problem: str(st.problem),
+      solution: str(st.solution),
+      flow: arr(st.flow).map((f) => [str(f.step), str(f.detail), str(f.lane)]).filter(([a]) => a),
+      safeguards: strs(st.safeguards),
+      verified: strs(st.verified),
+      lessons: strs(st.lessons),
+    };
+  }
+  return o;
+});
+{
+  const ids = new Set();
+  for (const p of projects) {
+    if (ids.has(p.id)) throw new Error(`content/projects.json: duplicate id ${p.id}`);
+    ids.add(p.id);
+  }
+}
+
+// ------------------------------------------------- the film's data module --
+fs.mkdirSync(path.join(ROOT, 'src', 'data'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'src', 'data', 'content.js'), `// GENERATED by tools/build_seo.mjs from content/*.json - do not edit by hand.
+// Change the content in /admin (or content/*.json) and rebuild.
+
+export const PROJECTS = ${JSON.stringify(projects)};
+
+export const YEARS = ${JSON.stringify(YEARS)};
+
+export const PROFILE = ${JSON.stringify({ name: PERSON.name, email: PERSON.email, links: {
+  github: url(links.github), linkedin: url(links.linkedin), instagram: url(links.instagram) } }, null, 1)};
+`);
+
 let html = fs.readFileSync(INDEX, 'utf8');
-
-// the tools film's list in index.html is the source of truth for skills
-const toolsBlock = html.match(/<ul class="sr-only">([\s\S]*?)<\/ul>/);
-const TOOLS = toolsBlock
-  ? [...toolsBlock[1].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1].trim())
-  : [];
-
-const projects = CARDS.map((c) => ({ id: c.id, title: c.title, ...(PROJECTS[c.id] || {}) }))
-  .filter((p) => p.name);
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -114,12 +163,19 @@ const ed = PERSON.education;
 const cur = PERSON.current;
 const certs = PERSON.certifications;
 const job = (x) => `${x.role} (${x.type.toLowerCase()}), ${x.org} — ${x.label}, ${x.where}. Skills: ${x.skills.join(', ')}.`;
-const bio = `${PERSON.name} is an ${PERSON.summary} ${PERSON.name.split(' ')[0]} works as an `
-  + `${cur.role} at ${cur.org}. Originally from ${where(PERSON.hometown)}, `
-  + `he is based in ${where(PERSON.based)}, and holds a BE in Computer Science and Design `
-  + `(${ed.year}) from ${ed.school}, ${ed.place.city}. He has completed ${certs.items.length} `
-  + `${certs.issuer} certifications covering the Claude API, Model Context Protocol, agent skills, `
-  + `subagents and AI fluency.`;
+// "a" or "an", by sound of the first letter (AI -> an)
+const an = (s) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
+const hasJob = Boolean(cur.org && cur.role);
+const prev = PERSON.experience[0];
+const prevRole = (x) => `${x.role}${/intern/i.test(x.type || '') ? ' intern' : ''}`;
+const certAbout = str(profile.certifications?.about);
+const bio = [
+  `${PERSON.name} is ${an(PERSON.summary)} ${PERSON.summary}`,
+  hasJob && `${PERSON.name.split(' ')[0]} works as ${an(cur.role)} ${cur.role} at ${cur.org}.`,
+  PERSON.hometown.city ? `Originally from ${where(PERSON.hometown)}, he is based in ${where(PERSON.based)}` : `He is based in ${where(PERSON.based)}`,
+].filter(Boolean).join(' ')
+  + (ed.school ? `, and holds ${an(ed.short || ed.degree || 'a')} ${ed.short || ed.degree} (${ed.year}) from ${ed.school}${ed.place?.city ? `, ${ed.place.city}` : ''}.` : '.')
+  + (certs.items.length ? ` He has completed ${certs.items.length} ${certs.issuer} certifications${certAbout ? ` covering ${certAbout}` : ''}.` : '');
 
 const ABOUT = `${SITE}about/`;
 const first = PERSON.name.split(' ')[0];
@@ -153,6 +209,7 @@ function imageSize(rel) {
       return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 };
     }
   }
+  if (b.toString('ascii', 1, 4) === 'PNG') return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
   throw new Error(`unknown image size: ${rel}`);
 }
 
@@ -162,7 +219,9 @@ const pageUrl = (p) => `${PROJECTS_URL}${slug(p)}/`;
 const lower = (s) => s.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
 const fact = (p, k) => ((p.facts || []).find(([key]) => key === k) || [])[1];
 const images = (p) => {
-  const list = (p.shots && p.shots.length) ? p.shots : [`public/projects/${p.id}.webp`];
+  const card = `public/projects/${p.id}.webp`;
+  const list = (p.shots && p.shots.length) ? p.shots
+    : [p.cover || (fs.existsSync(path.join(ROOT, card)) ? card : 'public/og.jpg')];
   return list.map((src) => ({ src: `/${src}`, abs: `${SITE}${src}`, ...imageSize(src) }));
 };
 {
@@ -179,33 +238,36 @@ const images = (p) => {
 // facts above, so an answer can be quoted on its own without the page around it.
 const FAQ = [
   [`Who is ${PERSON.name}?`,
-    `${PERSON.name} (also written ${PERSON.alternateName[0]}) is an AI engineer and automation engineer `
-    + `based in ${where(PERSON.based)}. He works as an ${cur.role} at ${cur.org}, and builds AI-powered `
-    + `products, workflow automation and full-stack web apps.`],
+    `${PERSON.name}${PERSON.alternateName[0] ? ` (also written ${PERSON.alternateName[0]})` : ''} is `
+    + `${an(PERSON.summary)} ${PERSON.summary.replace(/\.$/, '')}. He is based in ${where(PERSON.based)}`
+    + `${hasJob ? ` and works as ${an(cur.role)} ${cur.role} at ${cur.org}` : ''}.`],
   [`What does ${PERSON.name} do?`,
     `${first} builds AI products end to end — LLM-powered tools, AI agents, workflow automation and `
     + `full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio `
     + `shows ${projects.length} projects, ${live.length} of them live on the web.`],
-  [`Where does ${PERSON.name} work?`,
-    `Since ${cur.label.replace(' – present', '')} he has been an ${cur.role} at ${cur.org} `
-    + `(${cur.where}). Before that he was a ${PERSON.experience[0].role} intern at `
-    + `${PERSON.experience[0].org} (${PERSON.experience[0].label}).`],
+  hasJob && [`Where does ${PERSON.name} work?`,
+    `Since ${String(cur.label || '').replace(' – present', '')} he has been ${an(cur.role)} ${cur.role} at ${cur.org}`
+    + `${cur.where ? ` (${cur.where})` : ''}.`
+    + `${prev ? ` Before that he was ${an(prevRole(prev))} ${prevRole(prev)} at ${prev.org} (${prev.label}).` : ''}`],
   [`Where is ${PERSON.name} from?`,
     `${first} is from ${where(PERSON.hometown)}, and is based in ${where(PERSON.based)}.`],
-  [`Where did ${PERSON.name} study?`,
-    `He earned a Bachelor of Engineering in Computer Science and Design from ${ed.school}, `
-    + `${ed.place.city}, ${ed.place.region} (${ed.label}).`],
+  ed.school && [`Where did ${PERSON.name} study?`,
+    `He earned ${an(ed.degree || 'a')} ${ed.degree} from ${ed.school}`
+    + `${ed.place?.city ? `, ${ed.place.city}${ed.place.region ? `, ${ed.place.region}` : ''}` : ''} (${ed.label}).`],
   [`What has ${PERSON.name} built?`,
-    `${projects.length} projects, including ${projects.slice(0, 6).map((p) => p.name).join(', ')} and `
-    + `${projects.length - 6} more. Live examples: ${live.map((p) => `${p.name} (${p.live.replace(/^https?:\/\//, '').replace(/\/$/, '')})`).join(', ')}.`],
+    `${projects.length} projects, including ${projects.slice(0, 6).map((p) => p.name).join(', ')}`
+    + `${projects.length > 6 ? ` and ${projects.length - 6} more` : ''}.`
+    + `${live.length ? ` Live examples: ${live.map((p) => `${p.name} (${p.live.replace(/^https?:\/\//, '').replace(/\/$/, '')})`).join(', ')}.` : ''}`],
   [`What technologies does ${PERSON.name} use?`,
     `${TOOLS.join(', ')}.`],
-  [`What certifications does ${PERSON.name} have?`,
+  certs.items.length > 0 && [`What certifications does ${PERSON.name} have?`,
     `${certs.items.length} ${certs.issuer} certifications (${certs.label}): `
     + `${certs.items.map((c) => c.name).join('; ')}.`],
   [`How can I contact ${PERSON.name}?`,
-    `Email ${PERSON.email}, or reach him on LinkedIn (${PERSON.sameAs[1]}) or GitHub (${PERSON.sameAs[0]}).`],
-];
+    `Email ${PERSON.email}${url(links.linkedin) || url(links.github) ? `, or reach him on ${[
+      url(links.linkedin) && `LinkedIn (${url(links.linkedin)})`, url(links.github) && `GitHub (${url(links.github)})`,
+    ].filter(Boolean).join(' or ')}` : ''}.`],
+].filter(Boolean);
 
 // ---------------------------------------------------------------- JSON-LD --
 const personId = `${SITE}#person`;
@@ -371,11 +433,9 @@ ${yearsHtml}
       </ol>
 
     <h3>How to contact ${esc(PERSON.name)}</h3>
-    <p>Email <a tabindex="-1" href="mailto:${esc(PERSON.email)}">${esc(PERSON.email)}</a>,
+    <p>Email <a tabindex="-1" href="mailto:${esc(PERSON.email)}">${esc(PERSON.email)}</a>${SOCIAL.length ? `,
       or find ${esc(PERSON.name.split(' ')[0])} on
-      <a tabindex="-1" href="${esc(PERSON.sameAs[0])}">GitHub</a>,
-      <a tabindex="-1" href="${esc(PERSON.sameAs[1])}">LinkedIn</a> and
-      <a tabindex="-1" href="${esc(PERSON.sameAs[2])}">Instagram</a>.
+      ${andList(SOCIAL.map(([label, u]) => `<a tabindex="-1" href="${esc(u)}">${esc(label)}</a>`))}` : ''}.
       Full profile: <a tabindex="-1" href="${esc(ABOUT)}">About ${esc(PERSON.name)}</a>.</p>
   </section>`;
 
@@ -388,6 +448,17 @@ function inject(src, name, body) {
 html = html.replace(/\b\d+ projects with live links/g, `${projects.length} projects with live links`);
 html = inject(html, 'jsonld', `<script type="application/ld+json">\n${jsonld}\n</script>`);
 html = inject(html, 'content', `  ${content}\n  `);
+// the universe scene's tools list (screen readers and crawlers; the film itself shows logos)
+html = inject(html, 'tools', `    <ul class="sr-only">\n${TOOLS.map((t) => `      <li>${esc(t)}</li>`).join('\n')}\n    </ul>`);
+// the closing bar: email and social links
+html = inject(html, 'contact', [
+  `    <a href="mailto:${esc(PERSON.email)}" data-nav>Contact</a>`,
+  '    <nav class="fin__soc" aria-label="Social">',
+  // Instagram first, as the original closing bar had it
+  ...[...SOCIAL.filter(([l]) => l === 'Instagram'), ...SOCIAL.filter(([l]) => l !== 'Instagram')]
+    .map(([label, u]) => `      <a href="${esc(u)}" rel="me" target="_blank">${esc(label)}</a>`),
+  '    </nav>',
+].join('\n'));
 
 // ------------------------------------------------------ module preloading --
 // main.js imports every scene statically, so nothing runs until the whole
@@ -442,6 +513,9 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), `# ${PERSON.name} — portfolio
 User-agent: *
 Allow: /
 Disallow: /tools/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /content/
 
 User-agent: Googlebot
 User-agent: Google-Extended
@@ -460,6 +534,9 @@ User-agent: DuckAssistBot
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /tools/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /content/
 
 Sitemap: ${SITE}sitemap.xml
 `);
@@ -473,9 +550,7 @@ Full profile (plain HTML): ${ABOUT}
 All projects (plain HTML): ${PROJECTS_URL}
 Everything in one file: ${SITE}llms-full.txt
 Contact: ${PERSON.email}
-GitHub: ${PERSON.sameAs[0]}
-LinkedIn: ${PERSON.sameAs[1]}
-Instagram: ${PERSON.sameAs[2]}
+${SOCIAL.map(([label, u]) => `${label}: ${u}`).join('\n')}
 Location: ${where(PERSON.based)} (from ${where(PERSON.hometown)})
 
 ## Quick answers
@@ -756,7 +831,7 @@ ${pageTop('about')}
   <div><dt>Role</dt><dd>${esc(cur.role)}, ${esc(cur.org)}</dd></div>
   <div><dt>Based in</dt><dd>${esc(where(PERSON.based))}</dd></div>
   <div><dt>From</dt><dd>${esc(where(PERSON.hometown))}</dd></div>
-  <div><dt>Education</dt><dd>BE Computer Science and Design, ${esc(ed.year)}</dd></div>
+  ${ed.school ? `<div><dt>Education</dt><dd>${esc((ed.short || ed.degree || '').replace(/ in /, ' '))}, ${esc(ed.year)}</dd></div>` : ''}
   <div><dt>Projects</dt><dd>${projects.length} (${live.length} live)</dd></div>
   <div><dt>Certifications</dt><dd>${certs.items.length} × ${esc(certs.issuer)}</dd></div>
 </dl>
@@ -815,9 +890,8 @@ ${FAQ.map(([q, a], i) => `  <details${i < 2 ? ' open' : ''}><summary>${esc(q)}</
 <section aria-labelledby="contact" id="contact">
   <h2>Contact</h2>
   <p>Email <a href="mailto:${esc(PERSON.email)}">${esc(PERSON.email)}</a></p>
-  <p><a href="${esc(PERSON.sameAs[1])}" rel="me noopener">LinkedIn</a> ·
-     <a href="${esc(PERSON.sameAs[0])}" rel="me noopener">GitHub</a> ·
-     <a href="${esc(PERSON.sameAs[2])}" rel="me noopener">Instagram</a></p>
+  ${SOCIAL.length ? `<p>${[...SOCIAL.filter(([l]) => l === 'LinkedIn'), ...SOCIAL.filter(([l]) => l !== 'LinkedIn')]
+    .map(([label, u]) => `<a href="${esc(u)}" rel="me noopener">${esc(label)}</a>`).join(' ·\n     ')}</p>` : ''}
 </section>
 </main>
 
@@ -1068,5 +1142,12 @@ ${projects.slice(0, 6).map((p) => card(p, false)).join('\n')}
 </main>
 
 ${pageFoot}`);
+
+// what is live: the admin polls this after a save to know when it is published
+fs.writeFileSync(path.join(ROOT, 'build.json'), `${JSON.stringify({
+  commit: process.env.VERCEL_GIT_COMMIT_SHA || '',
+  built: now,
+  projects: projects.length,
+})}\n`);
 
 console.log(`seo: ${projects.length} projects, ${TOOLS.length} tools -> index.html, about/, projects/ (+${projects.length} pages), 404.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt (${SITE})`);

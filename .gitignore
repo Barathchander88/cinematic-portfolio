@@ -19,6 +19,10 @@
 !/site.webmanifest
 !/projects/
 !/404.html
+!/package.json
+!/api/
+!/admin/
+!/content/
 
 tools/__pycache__/
 public/media/*.tmp.*

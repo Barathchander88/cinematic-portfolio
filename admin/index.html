@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Barath Chander E</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/admin/"><span class="brand__dot" aria-hidden="true"></span>Portfolio <b>admin</b></a>
+  <div class="top__right" id="who" hidden>
+    <span class="who" id="whoName"></span>
+    <a class="top__link" href="/" target="_blank" rel="noopener">View site <span aria-hidden="true">&#8599;</span></a>
+    <button class="top__link" type="button" id="signOut">Sign out</button>
+  </div>
+</header>
+
+<main id="app" class="app" aria-live="polite">
+  <p class="loading">Loading&hellip;</p>
+</main>
+
+<footer class="bar" id="bar" hidden>
+  <p class="bar__state" id="barState" role="status">All changes published.</p>
+  <div class="bar__actions">
+    <button type="button" class="btn btn--ghost" id="discard" disabled>Discard</button>
+    <button type="button" class="btn btn--ink" id="publish" disabled>Publish to site</button>
+  </div>
+</footer>
+</body>
+</html>

@@ -5,6 +5,9 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /content/
 
 User-agent: Googlebot
 User-agent: Google-Extended
@@ -23,5 +26,8 @@ User-agent: DuckAssistBot
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /tools/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /content/
 
 Sitemap: https://barathchander.is-a.dev/sitemap.xml

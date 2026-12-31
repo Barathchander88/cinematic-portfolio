@@ -1,0 +1,144 @@
+{
+  "name": "Barath Chander E",
+  "alternateName": [
+    "Barath Chander",
+    "Barath"
+  ],
+  "jobTitle": "AI Engineer",
+  "summary": "AI engineer and automation engineer who builds AI-powered products, workflow automation and full-stack web apps, with a focus on rapid prototyping and scalable solutions.",
+  "email": "barathchander88@gmail.com",
+  "based": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "IN",
+    "countryName": "India"
+  },
+  "hometown": {
+    "city": "Tiruppur",
+    "region": "Tamil Nadu",
+    "country": "IN",
+    "countryName": "India"
+  },
+  "links": {
+    "github": "https://github.com/Barathchander88",
+    "linkedin": "https://www.linkedin.com/in/barathchander882003",
+    "instagram": "https://www.instagram.com/offx._bc_/",
+    "other": []
+  },
+  "current": {
+    "org": "Hodos360",
+    "role": "Artificial Intelligence and Machine Learning Developer",
+    "type": "Full-time",
+    "start": "2025-10",
+    "label": "Oct 2025 – present",
+    "where": "Bengaluru, Karnataka, on-site",
+    "skills": [
+      "MERN Stack",
+      "Python",
+      "Artificial Intelligence (AI)",
+      "Machine Learning",
+      "Vibe coding",
+      "GHL"
+    ]
+  },
+  "experience": [
+    {
+      "org": "Zenanvibe",
+      "role": "Project Associate",
+      "type": "Internship",
+      "start": "2025-01",
+      "end": "2025-09",
+      "label": "Jan 2025 – Sep 2025",
+      "where": "Tirunelveli, Tamil Nadu, remote",
+      "skills": [
+        "MERN Stack",
+        "Python",
+        "Frontend development"
+      ]
+    }
+  ],
+  "education": {
+    "school": "Erode Sengunthar Engineering College",
+    "place": {
+      "city": "Perundurai",
+      "region": "Tamil Nadu",
+      "country": "IN"
+    },
+    "degree": "Bachelor of Engineering (BE), Computer Science and Design",
+    "start": "2021-01",
+    "end": "2025-05",
+    "label": "Jan 2021 – May 2025",
+    "grade": "A",
+    "year": "2025",
+    "short": "BE in Computer Science and Design"
+  },
+  "certifications": {
+    "issuer": "Anthropic",
+    "date": "2026-07",
+    "label": "Jul 2026",
+    "items": [
+      {
+        "name": "Claude Platform 101",
+        "url": "https://verify.skilljar.com/c/fg3rab5zdwdh"
+      },
+      {
+        "name": "Teaching the AI Fluency Framework",
+        "url": "https://verify.skilljar.com/c/tb9c976y48jy"
+      },
+      {
+        "name": "Model Context Protocol: Advanced Topics",
+        "url": "https://verify.skilljar.com/c/mvdsvrbzmztx"
+      },
+      {
+        "name": "Introduction to Subagents",
+        "url": "https://verify.skilljar.com/c/rakvr7g6d2jh"
+      },
+      {
+        "name": "Introduction to Model Context Protocol",
+        "url": "https://verify.skilljar.com/c/wycg6wfg9yar"
+      },
+      {
+        "name": "Introduction to Agent Skills",
+        "url": "https://verify.skilljar.com/c/d6nc9gveuwgb"
+      },
+      {
+        "name": "Claude with Google Cloud's Vertex AI",
+        "url": "https://verify.skilljar.com/c/5uzjdkjqfgah"
+      },
+      {
+        "name": "Claude in Amazon Bedrock",
+        "url": "https://verify.skilljar.com/c/yt38fffmwatu"
+      },
+      {
+        "name": "Building with the Claude API",
+        "url": "https://verify.skilljar.com/c/iofafg5f4soy"
+      },
+      {
+        "name": "AI Fluency for Students",
+        "url": "https://verify.skilljar.com/c/rrz5co3h2kfk"
+      }
+    ],
+    "about": "the Claude API, Model Context Protocol, agent skills, subagents and AI fluency"
+  },
+  "tools": [
+    "Claude",
+    "ChatGPT",
+    "Gemini",
+    "Hugging Face",
+    "MCP",
+    "LangChain",
+    "LangGraph",
+    "CrewAI",
+    "Cursor",
+    "n8n",
+    "Make",
+    "Python",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "MongoDB",
+    "Supabase",
+    "Vercel",
+    "AWS"
+  ]
+}

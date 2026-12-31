@@ -12,6 +12,10 @@ import { Chrono } from './chrono.js';
 import { YEARS, timeAt } from './layout3.js';
 import { T3 } from './timeline3.js';
 
+// timeline text comes from content/timeline.json: never trust it as markup
+const esc = (v) => String(v).replace(/[&<>"]/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 export async function initChrono() {
   const section = document.getElementById('chrono');
   const canvas = document.getElementById('chronoStage');
@@ -51,12 +55,12 @@ export async function initChrono() {
     el.setAttribute('aria-label', `${y.year} — ${y.key}`);
     el.innerHTML =
       `<span class="yr__frame">`
-      + `<img class="yr__img" src="public/years/${y.year}.jpg" alt="" `
-      + `loading="lazy" decoding="async">`
+      + (y.image ? `<img class="yr__img" src="${esc(y.image)}" alt="" `
+      + `loading="lazy" decoding="async">` : '')
       + `<span class="yr__body">`
-      + `<span class="yr__year">${y.year}</span>`
-      + `<span class="yr__key">${y.key}</span>`
-      + `<span class="yr__lines">${y.lines.map((l) => `<i>${l}</i>`).join('')}</span>`
+      + `<span class="yr__year">${esc(y.year)}</span>`
+      + `<span class="yr__key">${esc(y.key)}</span>`
+      + `<span class="yr__lines">${y.lines.map((l) => `<i>${esc(l)}</i>`).join('')}</span>`
       + `</span>`
       + `<svg class="yr__go" viewBox="0 0 16 16" aria-hidden="true">`
       + `<path d="M4 12 L12 4 M6 4 H12 V10" fill="none" stroke="currentColor" `

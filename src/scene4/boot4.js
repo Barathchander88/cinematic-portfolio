@@ -14,11 +14,55 @@
 import { createGL } from '../gl/renderer.js';
 import { Gallery } from './gallery.js';
 import { CARDS, PERSON, fitCover } from './layout4.js';
-import { initSheet } from './sheet4.js';
-import { PROJECTS } from './projects4.js';
+import { initSheet, artOf } from './sheet4.js';
+import { PROJECTS, PROJECT_LIST } from './projects4.js';
 import { sample4, cardIn, popEase, T4 } from './timeline4.js';
 
 const damp = (v, to, k, dt) => v + (to - v) * (1 - Math.exp(-k * dt));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// the room's screens: the slots whose project exists and is not hidden
+const SLOTS = CARDS.filter((c) => PROJECTS[c.id]);
+
+/**
+ * "More work": every project without a slot in the room, as an automatic
+ * card (its cover or first screenshot, its headline and summary in the
+ * screens' type) in a row under the gallery. Hidden when there are none.
+ * Returns [element, project id] pairs for the sheet.
+ */
+function initMore() {
+  const sec = document.getElementById('more');
+  const grid = document.getElementById('moreGrid');
+  const extra = PROJECT_LIST.filter((p) => !p.slot);
+  if (!sec || !grid) return [];
+  sec.hidden = extra.length === 0;
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.15 });
+  return extra.map((p, i) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'm-card';
+    el.style.setProperty('--i', String(i));
+    el.setAttribute('aria-label', `${p.name}: ${p.title} — open project details`);
+    const img = p.cover || (p.shots && p.shots[0]) || '';
+    el.innerHTML = `<span class="m-card__in">`
+      + (img ? `<img class="m-card__img" src="${esc(img)}" alt="" loading="lazy" decoding="async">` : '')
+      + `<span class="m-card__shade" aria-hidden="true"></span>`
+      + `<span class="m-card__body">`
+      + `<span class="m-card__dot" aria-hidden="true"></span>`
+      + `<span class="m-card__title">${esc(p.title)}</span>`
+      + `<span class="m-card__line">${esc(p.line || '')}</span>`
+      + `<span class="m-card__go" aria-hidden="true">Explore</span>`
+      + `</span></span>`;
+    grid.appendChild(el);
+    seen.observe(el);
+    return [el, p.id];
+  });
+}
 
 export async function initGallery() {
   const section = document.getElementById('gallery');
@@ -27,9 +71,11 @@ export async function initGallery() {
   const person = document.getElementById('galleryPerson');
   if (!section || !canvas || !deck || !person) return null;
 
+  const more = initMore();
   const gl = createGL(canvas);
   if (!gl) {
     section.classList.add('is-fallback', 'is-set');
+    initSheet(PROJECT_LIST, more);
     return null;
   }
   const gallery = new Gallery(canvas, gl);
@@ -41,31 +87,30 @@ export async function initGallery() {
 
   // ---- cards ---------------------------------------------------------------
   // far row surfaces first: entrance order is depth-sorted, back to front
-  const order = CARDS.map((c, i) => i)
-    .sort((a, b) => CARDS[b].depth - CARDS[a].depth);
+  const order = SLOTS.map((c, i) => i)
+    .sort((a, b) => SLOTS[b].depth - SLOTS[a].depth);
   const rank = [];
   order.forEach((ci, k) => { rank[ci] = k; });
 
-  const cards = CARDS.map((c, i) => {
+  const cards = SLOTS.map((c, i) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'g-card';
     el.dataset.i = String(i);
-    const pj = PROJECTS[c.id] || {};
-    el.setAttribute('aria-label',
-      `${pj.name ? `${pj.name}: ` : ''}${c.title} — open project details`);
+    const pj = PROJECTS[c.id];
+    el.setAttribute('aria-label', `${pj.name}: ${pj.title} — open project details`);
     el.style.setProperty('--tint',
       `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.5)`);
     el.style.zIndex = String(10 + Math.round((1 - c.depth) * 20));
     el.style.setProperty('--i', String(i));   // float dephasing
     el.innerHTML = `<span class="g-card__in">`
-      + `<img src="public/projects/${c.id}.webp" alt="${pj.name || c.title} project screen" `
+      + `<img src="${artOf(pj)}" alt="${esc(pj.name)} project screen" `
       + `draggable="false" loading="eager" decoding="async"></span>`;
     deck.appendChild(el);
     return el;
   });
   person.style.zIndex = '34';
-  initSheet(cards, CARDS);
+  initSheet(PROJECT_LIST, [...cards.map((el, i) => [el, SLOTS[i].id]), ...more]);
 
   // portrait: cards rise in as they scroll into view
   const reveal = new IntersectionObserver((entries) => {
@@ -85,7 +130,7 @@ export async function initGallery() {
     section.classList.toggle('is-portrait', portrait);
 
     for (let i = 0; i < cards.length; i++) {
-      const c = CARDS[i];
+      const c = SLOTS[i];
       const el = cards[i];
       if (portrait) {
         // a scrolling wall of all the screens: CSS lays them out (grid),
@@ -94,9 +139,8 @@ export async function initGallery() {
         for (const k of ['width', 'left', 'top', 'transform', 'opacity', 'filter']) {
           el.style.removeProperty(k);
         }
-        // wide cards span both columns; p09 too, so the 2-up pairs fall in order (5·6, 7·8, 13·14),
-        // and p15, which would otherwise end the wall alone in half a row
-        el.classList.toggle('is-wide', c.box[2] > 300 || c.id === 'p09_space' || c.id === 'p15_news');
+        // wide cards span both columns; p09 too, so the 2-up pairs fall in order (5·6, 7·8, 13·14)
+        el.classList.toggle('is-wide', c.box[2] > 300 || c.id === 'p09_space');
         reveal.observe(el);
       } else {
         el.style.display = '';
@@ -185,7 +229,7 @@ export async function initGallery() {
 
     for (let i = 0; i < cards.length; i++) {
       const el = cards[i];
-      const d = CARDS[i].depth;
+      const d = SLOTS[i].depth;
       const e = popEase(cardIn(s.deck, rank[i], cards.length));
       const rise = (1 - e) * (0.42 * window.innerHeight);
       const str = (6 + (1 - d) * 26) * live;

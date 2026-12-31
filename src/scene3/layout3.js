@@ -9,38 +9,10 @@
 // for, so the maths the scene is drawn with and the maths it is read with are
 // the same maths.
 
-export const YEARS = [
-  {
-    year: 2021,
-    key: 'Beginning',
-    lines: ['Engineering', 'CS & Design', 'Bigger dreams'],
-  },
-  {
-    year: 2022,
-    key: 'Exploration',
-    lines: ['C & C++', 'Embedded & IoT', 'First commits'],
-  },
-  {
-    year: 2023,
-    key: 'Foundations',
-    lines: ['Learning code', 'Building logic', 'Exploring tech'],
-  },
-  {
-    year: 2024,
-    key: 'Full stack',
-    lines: ['MERN stack', 'Client websites', 'Shipped live'],
-  },
-  {
-    year: 2025,
-    key: 'Momentum',
-    lines: ['Zenanvibe project associate', 'Graduated B.E.', 'Joined Hodos360'],
-  },
-  {
-    year: 2026,
-    key: 'Next chapter',
-    lines: ['AI & ML developer, Hodos360', 'Smart automation', 'Still building'],
-  },
-];
+// The six years shown on the arc. Text and photos come from
+// content/timeline.json (edited in /admin) via the generated data module; the
+// arc itself has exactly six measured nodes, so there are always six years.
+export { YEARS } from '../data/content.js';
 
 // measured in the 1280x720 reference, stored as fractions of the frame
 const REF = {

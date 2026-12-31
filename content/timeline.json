@@ -1,0 +1,64 @@
+{
+  "years": [
+    {
+      "year": 2021,
+      "key": "Beginning",
+      "lines": [
+        "Engineering",
+        "CS & Design",
+        "Bigger dreams"
+      ],
+      "image": "public/years/2021.jpg"
+    },
+    {
+      "year": 2022,
+      "key": "Exploration",
+      "lines": [
+        "C & C++",
+        "Embedded & IoT",
+        "First commits"
+      ],
+      "image": "public/years/2022.jpg"
+    },
+    {
+      "year": 2023,
+      "key": "Foundations",
+      "lines": [
+        "Learning code",
+        "Building logic",
+        "Exploring tech"
+      ],
+      "image": "public/years/2023.jpg"
+    },
+    {
+      "year": 2024,
+      "key": "Full stack",
+      "lines": [
+        "MERN stack",
+        "Client websites",
+        "Shipped live"
+      ],
+      "image": "public/years/2024.jpg"
+    },
+    {
+      "year": 2025,
+      "key": "Momentum",
+      "lines": [
+        "Zenanvibe project associate",
+        "Graduated B.E.",
+        "Joined Hodos360"
+      ],
+      "image": "public/years/2025.jpg"
+    },
+    {
+      "year": 2026,
+      "key": "Next chapter",
+      "lines": [
+        "AI & ML developer, Hodos360",
+        "Smart automation",
+        "Still building"
+      ],
+      "image": "public/years/2026.jpg"
+    }
+  ]
+}
