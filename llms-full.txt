@@ -15,11 +15,11 @@ Location: Bengaluru, Karnataka, India (from Tiruppur, Tamil Nadu, India)
 ## Quick answers
 
 - **Who is Barath Chander E?** Barath Chander E (also written Barath Chander) is an AI engineer and automation engineer based in Bengaluru, Karnataka, India. He works as an Artificial Intelligence and Machine Learning Developer at Hodos360, and builds AI-powered products, workflow automation and full-stack web apps.
-- **What does Barath Chander E do?** Barath builds AI products end to end — LLM-powered tools, AI agents, workflow automation and full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio shows 14 projects, 4 of them live on the web.
+- **What does Barath Chander E do?** Barath builds AI products end to end — LLM-powered tools, AI agents, workflow automation and full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio shows 15 projects, 4 of them live on the web.
 - **Where does Barath Chander E work?** Since Oct 2025 he has been an Artificial Intelligence and Machine Learning Developer at Hodos360 (Bengaluru, Karnataka, on-site). Before that he was a Project Associate intern at Zenanvibe (Jan 2025 – Sep 2025).
 - **Where is Barath Chander E from?** Barath is from Tiruppur, Tamil Nadu, India, and is based in Bengaluru, Karnataka, India.
 - **Where did Barath Chander E study?** He earned a Bachelor of Engineering in Computer Science and Design from Erode Sengunthar Engineering College, Perundurai, Tamil Nadu (Jan 2021 – May 2025).
-- **What has Barath Chander E built?** 14 projects, including BGV Report Studio, Refix Systems, RK Advertising Agency, Performance-Marketing Portfolio, AI Media Generation, VidSearch and 8 more. Live examples: Refix Systems (refixsystem.com), Jewel Bill Vault (jewel-dusky.vercel.app), Laaraa Sourcing India (laaraasourcingindia.vercel.app), Personal Learning OS (learning-os-opal.vercel.app).
+- **What has Barath Chander E built?** 15 projects, including BGV Report Studio, Refix Systems, RK Advertising Agency, Performance-Marketing Portfolio, AI Media Generation, VidSearch and 9 more. Live examples: Refix Systems (refixsystem.com), Jewel Bill Vault (jewel-dusky.vercel.app), Laaraa Sourcing India (laaraasourcingindia.vercel.app), Personal Learning OS (learning-os-opal.vercel.app).
 - **What technologies does Barath Chander E use?** Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor, n8n, Make, Python, React, Node.js, PostgreSQL, MongoDB, Supabase, Vercel, AWS.
 - **What certifications does Barath Chander E have?** 10 Anthropic certifications (Jul 2026): Claude Platform 101; Teaching the AI Fluency Framework; Model Context Protocol: Advanced Topics; Introduction to Subagents; Introduction to Model Context Protocol; Introduction to Agent Skills; Claude with Google Cloud's Vertex AI; Claude in Amazon Bedrock; Building with the Claude API; AI Fluency for Students.
 - **How can I contact Barath Chander E?** Email barathchander88@gmail.com, or reach him on LinkedIn (https://www.linkedin.com/in/barathchander882003) or GitHub (https://github.com/Barathchander88).
@@ -50,14 +50,18 @@ Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor
 ## Projects
 
 ### BGV Report Studio — Verified In Minutes
+
 Employee background-verification reports, generated as branded PDFs. A web app that turns a verification case into a finished, print-ready A4 report: candidate details, every check with its proof images, and an executive summary. Reports are saved to the cloud, and an admin area lets the team search, edit and reprint them.
+
 - Built with: React, TypeScript, Vite, React-PDF, Supabase, Vercel
 - Role: Design & full-stack build
 - Type: Internal tool for a verification firm
 - Project page: https://barathchander.is-a.dev/projects/bgv-report-studio/
 
 ### Refix Systems — Laptops Made New Again
+
 Certified refurbished laptops, sold and serviced online. A full e-commerce store for a Hyderabad refurbished-laptop business: catalogue, cart, online payments, accounts and order history, plus repair, AMC and upgrade service pages and an admin panel to run it all.
+
 - Built with: Next.js, TypeScript, Tailwind, Supabase, Razorpay, Resend
 - Role: Design & full-stack build
 - Status: Live
@@ -65,34 +69,44 @@ Certified refurbished laptops, sold and serviced online. A full e-commerce store
 - Project page: https://barathchander.is-a.dev/projects/refix-systems/
 
 ### RK Advertising Agency — Make Brands Visible
+
 An 18-page website for a digital marketing & advertising agency. A fast, fully pre-rendered marketing site: home, about, a page for each of the 13 services, contact and privacy, with lead forms wired straight to the agency’s inbox.
+
 - Built with: React, TypeScript, Vite, Tailwind, React Router
 - Role: Design & build
 - Pages: 18
 - Project page: https://barathchander.is-a.dev/projects/rk-advertising-agency/
 
 ### Performance-Marketing Portfolio — Impressions That Count
+
 A portfolio for a senior performance-marketing specialist. Case studies across YouTube, Display and Google Ads with results charts, a built-in admin editor for updating campaigns, and a contact form with email delivery.
+
 - Built with: Next.js, TypeScript, Tailwind, Framer Motion, Recharts, Resend
 - Role: Design & full-stack build
 - Type: Client portfolio
 - Project page: https://barathchander.is-a.dev/projects/performance-marketing-portfolio/
 
 ### AI Media Generation — Ideas Into Reality
+
 Images, ad creatives and short videos, generated with AI. A production pipeline that turns a brief into on-brand images, ad variations and short-form video using generative models, with review and export built in.
+
 - Built with: Generative AI, Python, Automation
 - Role: AI engineering
 - Project page: https://barathchander.is-a.dev/projects/ai-media-generation/
 
 ### VidSearch — Search Every Video
+
 Search YouTube & Instagram, pull comments, download media. A lightweight tool that searches YouTube and Instagram, gathers the comments on any video, and downloads media through a small Node service wrapped around yt-dlp.
+
 - Built with: JavaScript, Node.js, yt-dlp
 - Role: Solo build
 - Source: https://github.com/Barathchander88/VidSearch
 - Project page: https://barathchander.is-a.dev/projects/vidsearch/
 
 ### Jewel Bill Vault — Billing That Shines
+
 Billing and inventory for a jewellery shop. Generates and prints bills, tracks stock with out-of-stock alerts, and produces weekly, monthly and yearly collection statements with a payment-method breakdown.
+
 - Built with: React, TypeScript, Vite, shadcn/ui, Supabase, Recharts
 - Role: Full-stack build
 - Status: Live
@@ -100,13 +114,17 @@ Billing and inventory for a jewellery shop. Generates and prints bills, tracks s
 - Project page: https://barathchander.is-a.dev/projects/jewel-bill-vault/
 
 ### Social Media Generation — Posts On Autopilot
+
 Posts written, designed and scheduled by AI. An AI pipeline that drafts captions, generates matching visuals and queues posts across social platforms, so a content calendar runs on autopilot.
+
 - Built with: Generative AI, Automation, APIs
 - Role: AI engineering
 - Project page: https://barathchander.is-a.dev/projects/social-media-generation/
 
 ### Laaraa Sourcing India — Sourcing Made Simple
+
 Website for an apparel sourcing company. A hand-built site presenting the company’s products, sourcing services and quality inspection process, with a contact path for international buyers.
+
 - Built with: HTML, CSS, JavaScript
 - Role: Design & build
 - Status: Live
@@ -115,27 +133,35 @@ Website for an apparel sourcing company. A hand-built site presenting the compan
 - Project page: https://barathchander.is-a.dev/projects/laaraa-sourcing-india/
 
 ### LinkedIn AI Image Generator — Creativity Meets AI
+
 On-brand LinkedIn visuals from a single prompt. Turns a post idea into ready-to-publish LinkedIn imagery in a consistent visual style, so personal and company pages can post more without a designer.
+
 - Built with: Generative AI, Python
 - Role: AI engineering
 - Project page: https://barathchander.is-a.dev/projects/linkedin-ai-image-generator/
 
 ### LifeOps — Spend With Clarity
+
 An AI assistant that tells you what you can safely spend. Turns income, expenses, subscriptions and goals into one clear answer: what is safe to spend right now, and can I afford this? Built in 12 phases with 160 unit tests.
+
 - Built with: Next.js, TypeScript, Supabase, Claude API, Vitest
 - Role: Product, design & build
 - Status: In private beta
 - Project page: https://barathchander.is-a.dev/projects/lifeops/
 
 ### FlowMedic — Workflows That Heal
+
 AI debugging and safe recovery for API & automation workflows. A self-hosted incident workspace for engineering teams: intake with secret redaction, automatic classification and severity scoring, and a tamper-evident audit trail, building toward AI-suggested, safely-applied fixes.
+
 - Built with: TypeScript, Node.js, SQLite, pnpm monorepo
 - Role: Architecture & build
 - Status: In development
 - Project page: https://barathchander.is-a.dev/projects/flowmedic/
 
 ### Personal Learning OS — Learning Mapped
+
 Create, visualise and track your learning roadmaps. Roadmaps as living graphs: plan a skill path, see how topics connect, and track progress node by node. Think roadmap.sh meets Notion and Linear.
+
 - Built with: Next.js, TypeScript, React Flow, Supabase, Zustand
 - Role: Product, design & build
 - Status: In development
@@ -143,10 +169,44 @@ Create, visualise and track your learning roadmaps. Roadmaps as living graphs: p
 - Project page: https://barathchander.is-a.dev/projects/personal-learning-os/
 
 ### Nila Aqua Systems — Pure Water Online
+
 Website for a water purifier & filtration company. A clean three-page site for homes, businesses and industry: the treatment process explained stage by stage, every solution laid out, and one-tap WhatsApp enquiries.
+
 - Built with: React, Vite, Tailwind
 - Role: Design & build
 - Project page: https://barathchander.is-a.dev/projects/nila-aqua-systems/
+
+### Autonomous AI News & LinkedIn Publishing Engine — News That Posts Itself
+
+Daily AI news, researched, designed and published to LinkedIn from the cloud. A scheduled ChatGPT task researches recent AI and tech news, checks the sources, and writes a caption and a branded infographic. GitHub Actions validates the package and posts it to a personal LinkedIn profile through the official LinkedIn API, with no always-on laptop.
+
+- Built with: ChatGPT, GitHub Actions, Python, LinkedIn API, OAuth 2.0 / OIDC, SHA-256
+- Role: Design, AI engineering & integration
+- Type: Personal production automation, AI-assisted build
+- Status: First live post published 31 Dec 2026
+- View live post: https://www.linkedin.com/feed/update/urn:li:share:7544271918028238849/
+- Project page: https://barathchander.is-a.dev/projects/autonomous-ai-news-and-linkedin-publishing-engine/
+
+Problem: Researching the day’s global AI news, checking the sources, designing an infographic and publishing it on LinkedIn took time every single day. The goal was a cloud workflow that does it end to end, without an additional paid publishing service and without a laptop that has to stay on.
+
+Solution: ChatGPT researches recent AI and technology developments, verifies reliable sources, writes an editorial caption and generates an infographic, then prepares a dated publication package in a private GitHub repository. A GitHub Actions workflow validates that package and publishes it to a personal LinkedIn profile through the official LinkedIn API, authorised with OAuth 2.0.
+
+How it works: Scheduled ChatGPT task (ChatGPT) -> Research & editorial checks (ChatGPT) -> Caption & infographic (ChatGPT) -> Private GitHub queue (GitHub) -> GitHub Actions (GitHub) -> LinkedIn identity check (LinkedIn API) -> Register & upload image (LinkedIn API) -> Create public post (LinkedIn API) -> Receipt & notification (GitHub).
+
+Engineering safeguards:
+- Private repository and an encrypted GitHub Actions secret; no access token is hard-coded.
+- Commit-pinned input, so what was prepared is exactly what gets published.
+- SHA-256 checksum on the image, caption length checks and strict account validation.
+- Upload URLs are accepted only from LinkedIn’s own upload hosts.
+- A date-based, one-time publication lock and workflow concurrency control, designed so each date publishes only once.
+- Fail-closed error handling: an uncertain result stops the run for manual reconciliation instead of retrying.
+- A durable publication receipt with the post URL, and an enable/disable switch.
+- Explicit approval was required before the first post went out.
+
+Verification:
+- One live text-and-image public post was published on 31 December 2026. The LinkedIn API answered HTTP 201 and the post appeared on the profile.
+- The daily schedule is set for 10:00 PM IST. The first unattended daily run has not been verified yet.
+- No additional paid publishing subscription was needed for the verified test, subject to plan allowances.
 
 ## Journey
 
@@ -157,4 +217,4 @@ Website for a water purifier & filtration company. A clean three-page site for h
 - 2025, Momentum: Zenanvibe project associate, Graduated B.E., Joined Hodos360
 - 2026, Next chapter: AI & ML developer, Hodos360, Smart automation, Still building
 
-Last updated: 2026-12-22
+Last updated: 2026-12-31

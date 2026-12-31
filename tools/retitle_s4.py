@@ -36,7 +36,7 @@ HR_CACHE = os.path.join(ROOT, "assets_src", "_cache", "s4_hr")
 
 
 def scale_of(name):
-    return 3 if name in ("p13_learning", "p14_aqua") else 2
+    return 3 if name in ("p13_learning", "p14_aqua", "p15_news") else 2
 
 
 def hires_original(name):
@@ -99,6 +99,11 @@ CARDS = {
     "p14_aqua": ([(17, 26), (75, 26), (75, 95), (17, 95)],
                  ["Pure", "Water", "Online"],
                  "Water purifier company site."),
+    # card 15: same food-card base (tools/build_extra_cards.py writes its
+    # super-resolved base straight into HR_CACHE)
+    "p15_news": ([(17, 26), (75, 26), (75, 95), (17, 95)],
+                 ["News", "That Posts", "Itself"],
+                 "AI news to LinkedIn, automated."),
 }
 
 
@@ -201,7 +206,11 @@ if not os.path.isdir(ORIG):
         if os.path.exists(os.path.join(CARDS_DIR, n + ".png")):
             shutil.copy(os.path.join(CARDS_DIR, n + ".png"), ORIG)
 
-for n, (quad, lines, sub) in CARDS.items():
+# python tools/retitle_s4.py [card ...]   (default: every card)
+import sys
+ONLY = sys.argv[1:] or list(CARDS)
+for n in ONLY:
+    quad, lines, sub = CARDS[n]
     retitle(n, quad, lines, sub)
     print("retitled", n)
 
@@ -214,6 +223,8 @@ for n, (quad, lines, sub) in CARDS.items():
 # owner sprite -> polygon (sprite px) right of its frame edge to clear
 CLEAR = {"p02_game": [(329, 90), (428, 90), (428, 269), (306, 269)]}
 for owner, poly in CLEAR.items():
+    if owner not in ONLY:
+        continue
     o = cv2.imread(os.path.join(CARDS_DIR, owner + ".png"), cv2.IMREAD_UNCHANGED)
     R = scale_of(owner)
     m = np.zeros(o.shape[:2], np.uint8)

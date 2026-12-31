@@ -54,6 +54,11 @@ export const CARDS = [
   { id: 'p14_aqua', title: 'Pure Water Online',
     box: [902, 588, 214, 181], depth: 0.55,
     tint: [0.24, 0.30, 0.38] },
+  // 15, also an addition: nearer the camera on the floor, front left, in the
+  // dark between the left flank and the lit ring
+  { id: 'p15_news', title: 'News That Posts Itself',
+    box: [262, 684, 200, 169], depth: 0.3,
+    tint: [0.40, 0.22, 0.22] },
 ];
 
 // the central figure: crop box in frame px (his lighting is baked in)

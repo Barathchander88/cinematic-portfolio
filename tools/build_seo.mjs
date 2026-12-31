@@ -326,6 +326,7 @@ const projectHtml = projects.map((p) => {
   const links = [`<a tabindex="-1" href="${esc(pageUrl(p))}">Project page: ${esc(p.name)}</a>`];
   if (p.live) links.push(`<a tabindex="-1" href="${esc(p.live)}">Live site: ${esc(p.live.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`);
   if (p.repo) links.push(`<a tabindex="-1" href="${esc(p.repo)}">Source code on GitHub</a>`);
+  if (p.proof) links.push(`<a tabindex="-1" href="${esc(p.proof.url)}">${esc(p.proof.label)}</a>`);
   return `      <article id="${projId(p)}">
         <h4>${esc(p.name)} — ${esc(p.title)}</h4>
         <p>${esc(p.line)} ${esc(p.desc)}</p>
@@ -383,6 +384,8 @@ function inject(src, name, body) {
   if (!re.test(src)) throw new Error(`markers seo:${name} missing in index.html`);
   return src.replace(re, `$1\n${body}\n$2`);
 }
+// the hand-written head descriptions quote the project count; keep it true
+html = html.replace(/\b\d+ projects with live links/g, `${projects.length} projects with live links`);
 html = inject(html, 'jsonld', `<script type="application/ld+json">\n${jsonld}\n</script>`);
 html = inject(html, 'content', `  ${content}\n  `);
 
@@ -495,7 +498,8 @@ ${TOOLS.join(', ')}
 ## Projects
 
 ${projects.map((p) => {
-  const links = [p.live && `[live](${p.live})`, p.repo && `[source](${p.repo})`].filter(Boolean).join(' · ');
+  const links = [p.live && `[live](${p.live})`, p.repo && `[source](${p.repo})`,
+    p.proof && `[${p.proof.label.toLowerCase()}](${p.proof.url})`].filter(Boolean).join(' · ');
   return `- **[${p.name}](${pageUrl(p)})**: ${p.line}${links ? ` ${links}` : ''} — ${(p.stack || []).join(', ')}`;
 }).join('\n')}
 
@@ -519,8 +523,23 @@ ${projects.map((p) => [
   ...(p.facts || []).map(([k, v]) => `- ${k}: ${v}`),
   p.live && `- Live: ${p.live}`,
   p.repo && `- Source: ${p.repo}`,
+  p.proof && `- ${p.proof.label}: ${p.proof.url}`,
   `- Project page: ${pageUrl(p)}`,
-].filter(Boolean).join('\n')).join('\n\n')}
+  ...(p.study ? [
+    '',
+    `Problem: ${p.study.problem}`,
+    '',
+    `Solution: ${p.study.solution}`,
+    '',
+    `How it works: ${p.study.flow.map(([step, , lane]) => `${step}${lane ? ` (${lane})` : ''}`).join(' -> ')}.`,
+    '',
+    'Engineering safeguards:',
+    ...p.study.safeguards.map((x) => `- ${x}`),
+    '',
+    'Verification:',
+    ...p.study.verified.map((x) => `- ${x}`),
+  ] : []),
+].filter((x) => x !== undefined && x !== false && x !== null).join('\n')).join('\n\n')}
 `);
 fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFull);
 
@@ -601,6 +620,25 @@ figcaption{color:var(--dim);font-size:13.5px;margin-top:8px}
 .pager small{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--dim)}
 .pager .next{text-align:right;margin-left:auto}
 footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 48px;color:var(--dim);font-size:14px}
+.flow{list-style:none;counter-reset:step;padding:0;margin:6px 0 0}
+.flow li{counter-increment:step;position:relative;margin:0;padding:0 0 26px 58px;min-height:40px}
+.flow li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:50%;background:#000;
+  font:500 13px/1 Oswald,sans-serif;letter-spacing:.06em;color:#fff;box-shadow:0 0 18px rgba(222,27,28,.32)}
+.flow li::after{content:"";position:absolute;left:20px;top:41px;bottom:1px;width:1px;
+  background:linear-gradient(var(--ink),rgba(222,27,28,.22))}
+.flow li:last-child{padding-bottom:0}
+.flow li:last-child::after{display:none}
+.flow li:last-child::before{background:var(--ink)}
+.flow strong{display:block;color:#fff;font-size:17px;line-height:1.35;padding-top:8px}
+.flow .lane{display:inline-block;margin-left:10px;padding:1px 8px;border:1px solid #2a2a2a;vertical-align:2px;
+  font:500 10.5px/1.6 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.flow .d{display:block;color:#cfcfcf;font-size:15px;line-height:1.5;margin-top:2px}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding-left:26px;margin:.55em 0;color:#d6d6d6}
+.checks li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border:1px solid var(--ink);
+  background:rgba(222,27,28,.25);transform:rotate(45deg)}
+.checks strong{color:#fff}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}`;
 
 function pageHead({ title, desc, url, image = `${SITE}public/og.jpg`, type = 'website', ld, robots = 'index, follow, max-image-preview:large', preload = '' }) {
@@ -751,6 +789,7 @@ ${projects.map((p) => {
     `<a href="/projects/${slug(p)}/">Project page</a>`,
     p.live && `<a href="${esc(p.live)}" rel="noopener">Live: ${esc(host(p.live))}</a>`,
     p.repo && `<a href="${esc(p.repo)}" rel="noopener">Source on GitHub</a>`,
+    p.proof && `<a href="${esc(p.proof.url)}" rel="noopener">${esc(p.proof.label)}</a>`,
   ].filter(Boolean).join('');
   return `  <article class="proj" id="${projId(p)}">
     <h3><a href="/projects/${slug(p)}/">${esc(p.name)}</a></h3>
@@ -870,6 +909,54 @@ projects.forEach((p, i) => {
   const same = [p.live, p.repo].filter(Boolean);
   if (same.length) work.sameAs = same;
   if (status) work.creativeWorkStatus = status;
+  if (p.proof) {
+    work.subjectOf = {
+      '@type': 'SocialMediaPosting',
+      url: p.proof.url,
+      ...(p.proof.date ? { datePublished: p.proof.date } : {}),
+      author: { '@id': personId },
+    };
+  }
+  const st = p.study;
+  // "Title. Rest of the sentence" -> bold lead, for the lessons list
+  const lead = (x) => {
+    const k = x.indexOf('. ');
+    return k > 0 && k < 60 ? `<strong>${esc(x.slice(0, k + 1))}</strong> ${esc(x.slice(k + 2))}` : esc(x);
+  };
+  const list = (xs, f = esc) => `  <ul class="checks">\n${xs.map((x) => `    <li>${f(x)}</li>`).join('\n')}\n  </ul>`;
+  const studyHtml = st ? `
+<section aria-labelledby="problem">
+  <h2 id="problem">The problem</h2>
+  <p>${esc(st.problem)}</p>
+</section>
+
+<section aria-labelledby="solution">
+  <h2 id="solution">The solution</h2>
+  <p>${esc(st.solution)}</p>
+</section>
+
+<section aria-labelledby="flow">
+  <h2 id="flow">How it works</h2>
+  <ol class="flow" aria-label="${esc(p.name)} pipeline, in order">
+${st.flow.map(([step, d, lane]) => `    <li><strong>${esc(step)}${lane ? ` <span class="lane">${esc(lane)}</span>` : ''}</strong><span class="d">${esc(d)}</span></li>`).join('\n')}
+  </ol>
+</section>
+
+<section aria-labelledby="safe">
+  <h2 id="safe">Engineering safeguards</h2>
+${list(st.safeguards)}
+</section>
+
+<section aria-labelledby="verified">
+  <h2 id="verified">Verification</h2>
+${list(st.verified)}${p.proof ? `\n  <p><a href="${esc(p.proof.url)}" rel="noopener">${esc(p.proof.label)}</a></p>` : ''}
+</section>
+
+<section aria-labelledby="lessons">
+  <h2 id="lessons">Lessons learned</h2>
+${list(st.lessons, lead)}
+</section>
+` : '';
 
   const html = `${pageHead({
     title,
@@ -910,6 +997,7 @@ ${crumbNav([['Portfolio', '/'], ['Projects', '/projects/'], [p.name]])}
   ${[
     p.live && `<a class="cta" href="${esc(p.live)}" rel="noopener">Visit ${esc(host(p.live))}</a>`,
     p.repo && `<a class="cta${p.live ? ' ghost' : ''}" href="${esc(p.repo)}" rel="noopener">Source on GitHub</a>`,
+    p.proof && `<a class="cta${p.live || p.repo ? ' ghost' : ''}" href="${esc(p.proof.url)}" rel="noopener">${esc(p.proof.label)}</a>`,
   ].filter(Boolean).join('') || (p.note ? `<p class="meta">${esc(p.note)}</p>` : '')}
 </div>
 
@@ -927,7 +1015,7 @@ ${(p.facts || []).map(([k, v]) => `  <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></
   <p>${esc(p.desc)}</p>
 ${ims.slice(1).map((m, k) => `  <figure><img src="${m.src}" width="${m.w}" height="${m.h}" alt="${esc(p.name)} — screenshot ${k + 2}" loading="lazy" decoding="async"></figure>`).join('\n')}
 </section>
-
+${studyHtml}
 <section aria-labelledby="stack">
   <h2 id="stack">Built with</h2>
   <ul class="tags">

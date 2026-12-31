@@ -15,11 +15,11 @@ Location: Bengaluru, Karnataka, India (from Tiruppur, Tamil Nadu, India)
 ## Quick answers
 
 - **Who is Barath Chander E?** Barath Chander E (also written Barath Chander) is an AI engineer and automation engineer based in Bengaluru, Karnataka, India. He works as an Artificial Intelligence and Machine Learning Developer at Hodos360, and builds AI-powered products, workflow automation and full-stack web apps.
-- **What does Barath Chander E do?** Barath builds AI products end to end — LLM-powered tools, AI agents, workflow automation and full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio shows 14 projects, 4 of them live on the web.
+- **What does Barath Chander E do?** Barath builds AI products end to end — LLM-powered tools, AI agents, workflow automation and full-stack web apps — with a focus on rapid prototyping and scalable solutions. His portfolio shows 15 projects, 4 of them live on the web.
 - **Where does Barath Chander E work?** Since Oct 2025 he has been an Artificial Intelligence and Machine Learning Developer at Hodos360 (Bengaluru, Karnataka, on-site). Before that he was a Project Associate intern at Zenanvibe (Jan 2025 – Sep 2025).
 - **Where is Barath Chander E from?** Barath is from Tiruppur, Tamil Nadu, India, and is based in Bengaluru, Karnataka, India.
 - **Where did Barath Chander E study?** He earned a Bachelor of Engineering in Computer Science and Design from Erode Sengunthar Engineering College, Perundurai, Tamil Nadu (Jan 2021 – May 2025).
-- **What has Barath Chander E built?** 14 projects, including BGV Report Studio, Refix Systems, RK Advertising Agency, Performance-Marketing Portfolio, AI Media Generation, VidSearch and 8 more. Live examples: Refix Systems (refixsystem.com), Jewel Bill Vault (jewel-dusky.vercel.app), Laaraa Sourcing India (laaraasourcingindia.vercel.app), Personal Learning OS (learning-os-opal.vercel.app).
+- **What has Barath Chander E built?** 15 projects, including BGV Report Studio, Refix Systems, RK Advertising Agency, Performance-Marketing Portfolio, AI Media Generation, VidSearch and 9 more. Live examples: Refix Systems (refixsystem.com), Jewel Bill Vault (jewel-dusky.vercel.app), Laaraa Sourcing India (laaraasourcingindia.vercel.app), Personal Learning OS (learning-os-opal.vercel.app).
 - **What technologies does Barath Chander E use?** Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor, n8n, Make, Python, React, Node.js, PostgreSQL, MongoDB, Supabase, Vercel, AWS.
 - **What certifications does Barath Chander E have?** 10 Anthropic certifications (Jul 2026): Claude Platform 101; Teaching the AI Fluency Framework; Model Context Protocol: Advanced Topics; Introduction to Subagents; Introduction to Model Context Protocol; Introduction to Agent Skills; Claude with Google Cloud's Vertex AI; Claude in Amazon Bedrock; Building with the Claude API; AI Fluency for Students.
 - **How can I contact Barath Chander E?** Email barathchander88@gmail.com, or reach him on LinkedIn (https://www.linkedin.com/in/barathchander882003) or GitHub (https://github.com/Barathchander88).
@@ -63,6 +63,7 @@ Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor
 - **[FlowMedic](https://barathchander.is-a.dev/projects/flowmedic/)**: AI debugging and safe recovery for API & automation workflows. — TypeScript, Node.js, SQLite, pnpm monorepo
 - **[Personal Learning OS](https://barathchander.is-a.dev/projects/personal-learning-os/)**: Create, visualise and track your learning roadmaps. [live](https://learning-os-opal.vercel.app) — Next.js, TypeScript, React Flow, Supabase, Zustand
 - **[Nila Aqua Systems](https://barathchander.is-a.dev/projects/nila-aqua-systems/)**: Website for a water purifier & filtration company. — React, Vite, Tailwind
+- **[Autonomous AI News & LinkedIn Publishing Engine](https://barathchander.is-a.dev/projects/autonomous-ai-news-and-linkedin-publishing-engine/)**: Daily AI news, researched, designed and published to LinkedIn from the cloud. [view live post](https://www.linkedin.com/feed/update/urn:li:share:7544271918028238849/) — ChatGPT, GitHub Actions, Python, LinkedIn API, OAuth 2.0 / OIDC, SHA-256
 
 ## Journey
 
@@ -73,4 +74,4 @@ Claude, ChatGPT, Gemini, Hugging Face, MCP, LangChain, LangGraph, CrewAI, Cursor
 - 2025, Momentum: Zenanvibe project associate, Graduated B.E., Joined Hodos360
 - 2026, Next chapter: AI & ML developer, Hodos360, Smart automation, Still building
 
-Last updated: 2026-12-22
+Last updated: 2026-12-31

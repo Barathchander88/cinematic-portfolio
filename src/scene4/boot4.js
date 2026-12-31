@@ -94,8 +94,9 @@ export async function initGallery() {
         for (const k of ['width', 'left', 'top', 'transform', 'opacity', 'filter']) {
           el.style.removeProperty(k);
         }
-        // wide cards span both columns; p09 too, so the 2-up pairs fall in order (5·6, 7·8, 13·14)
-        el.classList.toggle('is-wide', c.box[2] > 300 || c.id === 'p09_space');
+        // wide cards span both columns; p09 too, so the 2-up pairs fall in order (5·6, 7·8, 13·14),
+        // and p15, which would otherwise end the wall alone in half a row
+        el.classList.toggle('is-wide', c.box[2] > 300 || c.id === 'p09_space' || c.id === 'p15_news');
         reveal.observe(el);
       } else {
         el.style.display = '';

@@ -9,6 +9,10 @@ import { PROJECTS } from './projects4.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// the project page's address, as tools/build_seo.mjs names it
+const slug = (n) => n.toLowerCase().replace(/&/g, ' and ')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export function initSheet(cardEls, cards) {
   const root = document.createElement('div');
   root.className = 'pj';
@@ -70,6 +74,8 @@ export function initSheet(cardEls, cards) {
     const links = [];
     if (p.live) links.push(`<a href="${esc(p.live)}" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>`);
     if (p.repo) links.push(`<a href="${esc(p.repo)}" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">&#8599;</span></a>`);
+    if (p.proof) links.push(`<a href="${esc(p.proof.url)}" target="_blank" rel="noopener">${esc(p.proof.label)} <span aria-hidden="true">&#8599;</span></a>`);
+    if (p.study) links.push(`<a href="projects/${slug(p.name)}/">Read the case study <span aria-hidden="true">&rarr;</span></a>`);
     if (!links.length && p.note) links.push(`<span class="pj__note">${esc(p.note)}</span>`);
     $('pjLinks').innerHTML = links.join('');
     $('pjCount').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
