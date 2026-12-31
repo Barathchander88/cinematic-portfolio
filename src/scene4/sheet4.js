@@ -100,8 +100,10 @@ export function initSheet(list, triggers) {
     if (p.live) links.push(`<a href="${esc(p.live)}" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">&#8599;</span></a>`);
     if (p.repo) links.push(`<a href="${esc(p.repo)}" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">&#8599;</span></a>`);
     if (p.proof) links.push(`<a href="${esc(p.proof.url)}" target="_blank" rel="noopener">${esc(p.proof.label)} <span aria-hidden="true">&#8599;</span></a>`);
-    if (p.study) links.push(`<a href="#pjStudy" data-study>Case study <span aria-hidden="true">&darr;</span></a>`);
+    // The note ("Private repository") stands in for the outside links, so it
+    // shows whenever there are none, even when a case study link follows.
     if (!links.length && p.note) links.push(`<span class="pj__note">${esc(p.note)}</span>`);
+    if (p.study) links.push(`<a href="#pjStudy" data-study>Case study <span aria-hidden="true">&darr;</span></a>`);
     $('pjLinks').innerHTML = links.join('');
     $('pjStudy').innerHTML = p.study ? studyHtml(p) : '';
     root.querySelector('.pj__text').scrollTop = 0;

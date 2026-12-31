@@ -287,13 +287,15 @@ function job(o, { current = false } = {}) {
     tags(o, 'skills', 'Skills', { wide: true }));
 }
 
-function place(obj, key, title) {
+// A place. Each box shows only where the site uses it: the country name goes
+// into sentences, the two-letter code into search data.
+function place(obj, key, title, { name = true, code = true } = {}) {
   const p = obj[key] && typeof obj[key] === 'object' ? obj[key] : (obj[key] = {});
   return sec(title, grid(
     field(p, 'city', 'City'),
     field(p, 'region', 'State / region'),
-    field(p, 'countryName', 'Country'),
-    field(p, 'country', 'Country code', { placeholder: 'IN', max: 2 })));
+    name ? field(p, 'countryName', 'Country') : '',
+    code ? field(p, 'country', 'Country code', { placeholder: 'IN', max: 2 }) : ''));
 }
 
 // ------------------------------------------------------------- projects --
@@ -443,7 +445,7 @@ function profilePanel() {
       tags(d, 'alternateName', 'Other names people search', { placeholder: 'Barath Chander, Barath' }),
       field(d, 'summary', 'Summary', { wide: true, area: true, rows: 3, need: true, max: 600, hint: 'One or two sentences. Used as the bio across the site and in search.' }))),
     place(d, 'based', 'Based in'),
-    place(d, 'hometown', 'Hometown'),
+    place(d, 'hometown', 'Hometown', { code: false }),
     sec('Links', grid(
       field(d.links, 'github', 'GitHub', { type: 'url' }),
       field(d.links, 'linkedin', 'LinkedIn', { type: 'url' }),
@@ -477,7 +479,7 @@ function careerPanel() {
       field(ed, 'start', 'Start', { type: 'month', onInput: relabel }),
       field(ed, 'end', 'End', { type: 'month', onInput: relabel }),
       edLabel)),
-    place(ed, 'place', 'Where you studied'));
+    place(ed, 'place', 'Where you studied', { name: false }));
 }
 
 function timelinePanel() {
